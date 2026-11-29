@@ -207,7 +207,9 @@ manual dispatch:
 6. **deploy** - Deploys to GitHub Pages
 
 A separate **update-visual-baselines.yml** workflow (manual dispatch only)
-regenerates Linux baseline screenshots and commits them.
+regenerates Linux baseline screenshots and commits them to the dispatched branch
+through the GitHub API, so the commits are signed.
+Run it on a pull request branch; it refuses to commit to `main`.
 
 ## Configuration
 
