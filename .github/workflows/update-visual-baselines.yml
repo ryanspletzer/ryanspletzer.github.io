@@ -9,22 +9,24 @@ on:
       commit_message:
         description: 'Commit message for baseline update'
         required: false
-        default: 'Update visual regression baselines'
+        default: 'chore(e2e): update visual regression baselines'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   update-baselines:
     runs-on: ubuntu-latest
+    permissions:
+      # Needed to commit the refreshed baselines back to the branch.
+      contents: write
     steps:
       - name: Checkout
-        # Credentials stay persisted: this workflow commits refreshed
-        # baselines back to the branch.
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Need to use a token with write access to push commits
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # The baseline commit below goes through the GitHub API (so it is
+          # signed), not git push, so the checkout token is never needed.
+          persist-credentials: false
 
       - name: Generate Tags
         shell: pwsh
@@ -78,19 +80,15 @@ jobs:
         # officially supported on bun. See oven-sh/bun#8222.
         run: bun run test:visual:update
 
-      - name: Configure Git
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: Commit and push baselines
+      - name: Commit baselines via the API so they are signed
+        # Commits made through the API are signed by GitHub. Committing with
+        # the git CLI would produce an unsigned commit, which the
+        # required_signatures rule on main rejects at merge time.
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           COMMIT_MESSAGE: ${{ github.event.inputs.commit_message }}
         run: |
           git add e2e/__snapshots__/
-          if git diff --staged --quiet; then
-            echo "No changes to baselines"
-          else
-            git commit -m "$COMMIT_MESSAGE"
-            git push
-          fi
+          .github/scripts/commit-staged-via-api.sh
