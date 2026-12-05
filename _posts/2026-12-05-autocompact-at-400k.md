@@ -9,18 +9,22 @@ description: >
 tags:
   - ai
   - software-engineering
-header: /assets/images/small-batch-flow.jpg
+header: /assets/images/Plimsoll_mark.jpg
 ---
 
-![Dunce hat?](
-    /assets/images/small-batch-flow.jpg)
-*The sign in our laundry room.*
+![A Plimsoll mark painted in white on a ship's hull where the blue topside meets the red-brown bottom paint:
+a circle crossed by a horizontal line, flanked by the letters B and V,
+beside a ladder of load lines labelled TF, F, T, S, and W.](
+    /assets/images/Plimsoll_mark.jpg)
+*Plimsoll mark, Niels Johannes, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via [Wikimedia Commons](
+    https://commons.wikimedia.org/wiki/File:Plimsoll_mark.jpg).*
 
 This morning after updating Claude Code I was offered an option to set the default autocompact to 400k,
 despite the fact that some models support a 1M context window.
 
 Long before this I've tried to stay away from contexts that even go over 200k
-(the previous model limits).
+(the previous model limits),
+both with Claude Code and other agentic coding tools.
 
 Even with the introduction of 1M context windows I regularly try to stay under 200k,
 and with the introduction of 400k autocompact it will serve as a good guardrail to stay even under that,
