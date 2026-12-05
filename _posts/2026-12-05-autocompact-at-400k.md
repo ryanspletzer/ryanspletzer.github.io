@@ -53,7 +53,7 @@ I'm far
 And it raises the question of why one would keep a 1M context window at all
 if Claude Code is going to autocompact at 400k anyway;
 the way I think of it, the 1M window is headroom and the 400k threshold is your reasonable budget.
-That headroom is for the occasional giant log file or enormous diff,
+That headroom is for the occasional giant log file or investigation that legitimately runs long,
 but you shouldn't plan on living in that zone most of the time.
 
 I'm seeing a growing sense amongst colleagues in day-to-day work
