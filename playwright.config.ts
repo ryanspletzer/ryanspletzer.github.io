@@ -13,8 +13,9 @@ const platform = process.platform;
 export default defineConfig({
   testDir: './e2e',
 
-  // Run tests sequentially for consistent screenshots
-  fullyParallel: false,
+  // Tests share no state (each gets its own page and screenshot file),
+  // so run them all in parallel, including tests within the spec file
+  fullyParallel: true,
 
   // Fail the build on CI if you accidentally left test.only in the source code
   forbidOnly: !!process.env.CI,
@@ -22,8 +23,9 @@ export default defineConfig({
   // Retry on CI only
   retries: process.env.CI ? 2 : 0,
 
-  // Single worker for visual tests to ensure consistency
-  workers: 1,
+  // One worker per vCPU on the CI runner (ubuntu-latest has 4 for public
+  // repos); locally, Playwright's default of half the logical cores
+  workers: process.env.CI ? 4 : undefined,
 
   // Reporter configuration
   reporter: process.env.CI

@@ -233,7 +233,8 @@ Run it on a pull request branch; it refuses to commit to `main`.
 
 - Six projects: Desktop, Tablet, Mobile (dark) + Desktop-Light, Tablet-Light,
   Mobile-Light (light)
-- Sequential execution, single worker for deterministic screenshots
+- Fully parallel execution: 4 workers in CI (one per runner vCPU),
+  Playwright's default (half the logical cores) locally
 - Max diff pixel ratio: 0.2%, threshold: 0.2
 - Platform-specific snapshot directories
 - Web server: `bundle exec jekyll serve --no-watch` on port 4000
