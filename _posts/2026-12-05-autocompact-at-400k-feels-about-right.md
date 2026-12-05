@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Autocompact at 400k
+title: Autocompact at 400k Feels About Right
 date: 2026-12-05 00:00:00
 description: >
   This morning after updating Claude Code I was offered an option to set the default autocompact to 400k,
