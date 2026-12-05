@@ -46,43 +46,17 @@ as well as from a model effectiveness standpoint.
 
 I'm far
 [from the first to notice this](https://www.reddit.com/r/ClaudeCode/comments/1yapctf/why_keep_a_1m_context_window_if_claude_code_now/).
-That thread asks why you would keep a 1M context window at all
-if Claude Code is going to compact at 400k anyway,
-and I think it's a fair question.
+And it begs the question as to why one would keep a 1M context window at all
+if Claude Code is going to autocompact at 400k anyway;
+the way I think of it is the 1M window is headroom and the 400k threshold is your reasonable budget.
+That headroom is for the occasional giant log file or gigantic diff,
+but you shouldn't plan on living in that zone most of the time.
 
-My answer is that the 1M window is headroom and the 400k threshold is the budget.
-This is analogous to the RAM comparison I made in the earlier post:
-you want more memory installed than you plan to use day to day,
-so that the one time a task has to read a giant log file or a sprawling diff,
-it doesn't fall over in the middle of a turn.
-With the old 200k windows that kind of surprise forced a compaction at the worst possible moment,
-right in the middle of the work.
-With 1M of room sitting behind a 400k threshold,
-the session has room to finish what it was doing.
-
-That headroom is for the occasional surprise, though,
-and I don't plan on living in it.
-The habits that kept me under 200k are the same ones that will keep me under 400k:
-
-- I keep each session to one task and run `/clear` before starting the next one.
-  A session is a batch,
-  and I [recently wrote](https://www.spletzer.com/2026/11/rediscovering-small-batch-flow/)
-  about why those should stay small.
-- When a task is too long for one session,
-  I have Claude write the current state of the work to a file,
-  and then I start a fresh session that reads that file.
-  That is a handoff where I can see and edit what carries over,
-  whereas with autocompaction I get whatever summary it decides to give me.
-- I push exploration out to subagents.
-  They do their reading in their own context windows and return only the conclusion,
-  so the fifty files they opened never land in my main session.
-- If I really do have to compact,
-  I run `/compact` myself at a natural stopping point,
-  with instructions on what to keep.
-
-The 400k default doesn't change any of that.
-It just puts a guardrail at about the place where I would have wanted one anyway,
-and it's a tacit admission from Anthropic that a 1M window is not a 1M budget.
-If autocompact ever does fire on me at 400k,
-I'm going to treat it the same way I treat a mountain of laundry,
-which is as evidence that I let the batch get too big.
+Much like how we break down epics into user stories and user stories into tasks,
+I'm seeing a growing sense amongst colleagues in day-to-day work
+that [small batches](https://www.spletzer.com/2026/11/rediscovering-small-batch-flow/)
+are good for agents, too, and not just humans.
+So beyond the occasional large log file,
+ask yourself (and your agent) if a regular coding task (or other large task) can be broken down
+and divvied out to subagents as a series of smaller context jobs,
+perhaps even with smaller models to further save on cost and gain speed.
