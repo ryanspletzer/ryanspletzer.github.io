@@ -19,6 +19,11 @@ beside a ladder of load lines labelled TF, F, T, S, and W.](
 *Plimsoll mark, Niels Johannes, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via [Wikimedia Commons](
     https://commons.wikimedia.org/wiki/File:Plimsoll_mark.jpg).*
 
+*A Plimsoll mark, or load line, is painted on a ship's hull
+to show how deep the ship can safely sit in the water once it is loaded.
+The hull continues well above the line,
+but a ship loaded past it is overloaded.*
+
 This morning after updating Claude Code I was offered an option to set the default autocompact to 400k,
 despite the fact that some models support a 1M context window.
 
@@ -49,7 +54,7 @@ so this should be a win-win from both a cost standpoint
 and a model effectiveness standpoint.
 
 I'm far
-[from the first to notice this](https://www.reddit.com/r/ClaudeCode/comments/1yapctf/why_keep_a_1m_context_window_if_claude_code_now/).
+[from the first to notice this new 400k autocompact suggestion/feature](https://www.reddit.com/r/ClaudeCode/comments/1yapctf/why_keep_a_1m_context_window_if_claude_code_now/).
 And it raises the question of why one would keep a 1M context window at all
 if Claude Code is going to autocompact at 400k anyway;
 the way I think of it, the 1M window is headroom and the 400k threshold is your reasonable budget.
