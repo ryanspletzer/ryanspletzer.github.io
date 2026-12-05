@@ -3,9 +3,11 @@ layout: post
 title: Autocompact at 400k Feels About Right
 date: 2026-12-05 00:00:00
 description: >
-  This morning after updating Claude Code I was offered an option to set the default autocompact to 400k,
-  despite the fact that some models support a 1M context window.
-  This tells me that Anthropic recognizes that past a certain point you enter the dumb zone.
+  Claude Code now offers to autocompact at 400k tokens,
+  even on models with a 1M context window.
+  That threshold feels about right to me:
+  treat 400k as your budget and the rest of the window as headroom,
+  and try not to hit autocompact at all.
 tags:
   - ai
   - software-engineering
