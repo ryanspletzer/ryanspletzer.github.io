@@ -11,7 +11,12 @@ import AxeBuilder from '@axe-core/playwright';
  * Prepare the page for consistent screenshots:
  * - Wait for fonts to load
  * - Wait for network to be idle
- * - Disable all animations and transitions
+ * - Hide scrollbars
+ *
+ * Motion needs no handling here: the projects emulate
+ * prefers-reduced-motion (the site gates every transition behind
+ * no-preference), and toHaveScreenshot disables animations and hides the
+ * caret by default.
  */
 async function preparePageForScreenshot(page: Page): Promise<void> {
   // Wait for fonts to load
@@ -20,17 +25,9 @@ async function preparePageForScreenshot(page: Page): Promise<void> {
   // Wait for network to settle
   await page.waitForLoadState('networkidle');
 
-  // Disable animations, transitions, scrollbar flicker, and caret blink
-  // for deterministic screenshots
+  // Hide scrollbars so their presence and width cannot differ between runs
   await page.addStyleTag({
     content: `
-      *, *::before, *::after {
-        animation-duration: 0s !important;
-        animation-delay: 0s !important;
-        transition-duration: 0s !important;
-        transition-delay: 0s !important;
-        caret-color: transparent !important;
-      }
       *::-webkit-scrollbar {
         display: none !important;
       }
@@ -39,9 +36,6 @@ async function preparePageForScreenshot(page: Page): Promise<void> {
       }
     `,
   });
-
-  // Wait for styles to apply and rendering to fully settle
-  await page.waitForTimeout(500);
 }
 
 /**
@@ -57,13 +51,13 @@ async function takeFullPageScreenshot(page: Page, name: string): Promise<void> {
   await page.evaluate(() => {
     window.scrollTo(0, document.body.scrollHeight);
   });
-  await page.waitForTimeout(200);
   await page.evaluate(() => {
     window.scrollTo(0, 0);
   });
-  await page.waitForTimeout(200);
 
-  await expect(page).toHaveScreenshot(`${name}.png`, {
+  // Soft, so the accessibility check that follows still runs and reports
+  // when the screenshot differs.
+  await expect.soft(page).toHaveScreenshot(`${name}.png`, {
     fullPage: true,
     timeout: 15000,
   });
@@ -78,7 +72,9 @@ async function takeFullPageScreenshot(page: Page, name: string): Promise<void> {
 async function takeViewportScreenshot(page: Page, name: string): Promise<void> {
   await preparePageForScreenshot(page);
 
-  await expect(page).toHaveScreenshot(`${name}.png`, {
+  // Soft, so the accessibility check that follows still runs and reports
+  // when the screenshot differs.
+  await expect.soft(page).toHaveScreenshot(`${name}.png`, {
     timeout: 15000,
   });
 }

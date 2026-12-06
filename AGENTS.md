@@ -80,8 +80,24 @@ and GitHub Actions.
 
 Playwright-based screenshot comparison across three viewports (Desktop 1280x720,
 Tablet 768x1024, Mobile 375x667) in both dark and light color schemes (6
-projects, 60 tests total). The test suite starts a local Jekyll server
+projects, 66 tests total). The test suite starts a local Jekyll server
 automatically.
+
+The test server builds with the `_config.visual.yml` overlay, which freezes
+the content the screenshots see:
+
+- It pins `site.time`. Jekyll skips posts dated after `site.time`, so new
+  posts never reach the sidebar or the listing pages in the test build, and
+  the footer year is fixed. Publishing a post needs no baseline update.
+- It includes `_visual/styleguide.md`, a fixture page with one of each
+  content element. The suite screenshots it instead of About and Linkfarm,
+  which get accessibility checks only, so editing their copy needs no
+  baseline update either.
+
+Baselines should change only when layouts, includes, or CSS change. Do not
+move the pinned `time` forward without a reason; doing so re-baselines every
+screenshot that shows the sidebar or a post listing. When adding a new
+content style, add an example of it to the fixture page.
 
 ```bash
 # Install dependencies (first time or after bun.lock changes)
@@ -123,6 +139,7 @@ assets/css/          Main style.scss that imports _sass files
 assets/images/       Post images
 tag/                 Auto-generated tag pages (git-ignored)
 _site/               Build output (git-ignored)
+_visual/             Fixture page for visual tests (test build only)
 e2e/                 Playwright visual regression tests
   __snapshots__/     Platform-specific baseline screenshots
 .github/workflows/   CI/CD (jekyll.yml, update-visual-baselines.yml)
@@ -198,7 +215,9 @@ manual dispatch:
 2. **html-proofer** - Builds the site and verifies internal links, images,
    and scripts resolve (always runs)
 3. **changes** - Detects if visual-related files changed (layouts, includes,
-   sass, CSS, config, e2e, Playwright config, package files)
+   sass, CSS, config, the root listing pages, the two posts the suite
+   screenshots, the visual fixture, e2e, Playwright config, package and gem
+   lockfiles)
 4. **visual-tests** - Runs Playwright screenshot comparison if visual files
    changed (PR gate and pre-deploy check)
 5. **build** - Generates tags, builds Jekyll with `JEKYLL_ENV=production`,
@@ -237,7 +256,10 @@ Run it on a pull request branch; it refuses to commit to `main`.
   Playwright's default (half the logical cores) locally
 - Max diff pixel ratio: 0.2%, threshold: 0.2
 - Platform-specific snapshot directories
-- Web server: `bundle exec jekyll serve --no-watch` on port 4000
+- Web server: `bundle exec jekyll serve --no-watch --config
+  _config.yml,_config.visual.yml` on port 4000
+- Emulates `prefers-reduced-motion: reduce`, which removes the site's
+  transitions from the test build
 
 ## Dependencies
 
