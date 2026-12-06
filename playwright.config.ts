@@ -42,6 +42,11 @@ export default defineConfig({
 
     // Screenshot settings
     screenshot: 'only-on-failure',
+
+    // The site gates every transition behind
+    // prefers-reduced-motion: no-preference, so emulating reduce removes
+    // them from the test build instead of racing them.
+    reducedMotion: 'reduce',
   },
 
   // Configure snapshot settings (platform-specific directories)
