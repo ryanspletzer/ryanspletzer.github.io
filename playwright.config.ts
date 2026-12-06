@@ -53,8 +53,11 @@ export default defineConfig({
   snapshotPathTemplate: `{testDir}/{testFileDir}/__snapshots__/${platform}/{arg}-{projectName}{ext}`,
   expect: {
     toHaveScreenshot: {
-      // Allow 0.2% pixel difference for cross-platform font rendering differences
-      maxDiffPixelRatio: 0.002,
+      // No differing pixels allowed. The test build's content is frozen and
+      // repeated runs are pixel-identical on both platforms, so any
+      // difference is a real change. If a Chromium upgrade shifts rendering,
+      // regenerate the baselines rather than loosening this.
+      maxDiffPixels: 0,
       // Threshold for per-pixel color difference (0-1)
       threshold: 0.2,
     },
