@@ -1,0 +1,13 @@
+# Overlay for the Playwright visual regression build only.
+# Loaded after _config.yml by the webServer command in playwright.config.ts;
+# the production build never reads it.
+#
+# Pinning site.time freezes the content the screenshots see:
+# - Jekyll skips posts dated after site.time (future is not enabled), so a
+#   newly published post never reaches the sidebar, homepage, archive, tag
+#   pages, or 404 page in the test build.
+# - The footer renders site.time as the copyright year.
+#
+# Moving this forward admits newer posts and re-baselines every screenshot
+# that shows the sidebar or a post listing.
+time: 2026-12-05 00:00:00 +0000
