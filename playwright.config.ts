@@ -111,9 +111,12 @@ export default defineConfig({
     },
   ],
 
-  // Run local Jekyll server before starting tests
+  // Run local Jekyll server before starting tests. The _config.visual.yml
+  // overlay freezes the post list and build year so new posts do not change
+  // any baseline.
   webServer: {
-    command: 'bundle exec jekyll serve --no-watch',
+    command:
+      'bundle exec jekyll serve --no-watch --config _config.yml,_config.visual.yml',
     url: 'http://localhost:4000',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000, // Jekyll can take a while to build
