@@ -150,6 +150,7 @@ jobs:
               - 'assets/images/**'
               - '_config.yml'
               - '_config.visual.yml'
+              - '_visual/**'
               - 'index.html'
               - '404.md'
               - 'archive.md'

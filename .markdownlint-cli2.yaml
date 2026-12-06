@@ -4,6 +4,7 @@ globs:
   - "*.md"
   - "_posts/**/*.md"
   - "_drafts/**/*.md"
+  - "_visual/**/*.md"
   - "e2e/**/*.md"
   - "_sass/**/*.md"
   - ".github/**/*.md"
