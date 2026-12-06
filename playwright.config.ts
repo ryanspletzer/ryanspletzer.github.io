@@ -21,7 +21,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
 
   // Retry on CI only
-  retries: process.env.CI ? 2 : 0,
+  retries: 0,
+  repeatEach: 5,
 
   // One worker per vCPU on the CI runner (ubuntu-latest has 4 for public
   // repos); locally, Playwright's default of half the logical cores
@@ -54,7 +55,7 @@ export default defineConfig({
   expect: {
     toHaveScreenshot: {
       // Allow 0.2% pixel difference for cross-platform font rendering differences
-      maxDiffPixelRatio: 0.002,
+      maxDiffPixels: 0,
       // Threshold for per-pixel color difference (0-1)
       threshold: 0.2,
     },
