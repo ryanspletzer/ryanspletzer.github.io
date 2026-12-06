@@ -7,6 +7,6 @@ This is my website.
 ## Contributing
 
 This repository is public for reference only.
-It does not accept outside issues or pull requests;
-a workflow closes them automatically.
+Outside issues are closed automatically,
+and pull request creation is limited to collaborators.
 Feel free to fork it.
