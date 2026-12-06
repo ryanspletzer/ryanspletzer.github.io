@@ -11,3 +11,8 @@
 # Moving this forward admits newer posts and re-baselines every screenshot
 # that shows the sidebar or a post listing.
 time: 2026-12-05 00:00:00 +0000
+
+# Builds the fixture page in _visual/, which holds one of each content
+# element. Jekyll ignores underscore-prefixed directories unless included.
+include:
+  - _visual
