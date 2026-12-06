@@ -156,11 +156,7 @@ test.describe('Visual Fixture', () => {
   test('visual appearance', async ({ page }) => {
     await page.goto('/visual-fixture/');
     await takeFullPageScreenshot(page, 'visual-fixture');
-    // The footnote backlink arrows are styled without an underline, which
-    // axe reports as link-in-text-block. No other test loads a page with
-    // footnotes, so this is a known open finding in the site CSS rather
-    // than something the fixture introduced.
-    await checkAccessibility(page, ['.reversefootnote']);
+    await checkAccessibility(page);
   });
 });
 

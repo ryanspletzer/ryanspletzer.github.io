@@ -36,13 +36,15 @@
     text-decoration: underline;
   }
 
-  // Footnote links are visually distinct without underlines
-  sup a.footnote,
-  a.reversefootnote {
+  // Footnote reference numbers are visually distinct without underlines.
+  // The backlink arrows keep theirs: axe reports link-in-text-block on
+  // them with the pill background alone.
+  sup a.footnote {
     text-decoration: none;
   }
 
-  sup a.footnote {
+  sup a.footnote,
+  a.reversefootnote {
     background-color: var(--color-footnote-pill);
     border-radius: var(--radius-inline);
     padding: 0.07em 0.2em;
