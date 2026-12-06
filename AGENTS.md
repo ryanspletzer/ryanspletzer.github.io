@@ -254,7 +254,9 @@ Run it on a pull request branch; it refuses to commit to `main`.
   Mobile-Light (light)
 - Fully parallel execution: 4 workers in CI (one per runner vCPU),
   Playwright's default (half the logical cores) locally
-- Max diff pixel ratio: 0.2%, threshold: 0.2
+- Max diff pixels: 0 (repeated runs are pixel-identical on both platforms);
+  per-pixel color threshold: 0.2. If a Chromium upgrade shifts rendering,
+  regenerate the baselines instead of loosening the limit
 - Platform-specific snapshot directories
 - Web server: `bundle exec jekyll serve --no-watch --config
   _config.yml,_config.visual.yml` on port 4000
