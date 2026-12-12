@@ -37,7 +37,7 @@ because everything gets done sooner now,
 but what I see is that they are off in both directions,
 and that the size of a piece of work no longer tells me which way we're going to be wrong.
 
-<!-- Policy -->
+## Worry about what to do next
 
 I recommend that folks start considering using basic sequencing of phases of things they want to accomplish on roadmaps
 and stop stressing about exact dates and capacities,
@@ -54,12 +54,13 @@ and that you'll know more once phase one is in front of people.
 Some dates are real, of course:
 a conference, a contract renewal, or a compliance deadline.
 When you have one of those,
-my recommendation is to hold the date fixed and adjust the scope (and optionality exploration) accordingly,
+my recommendation is to hold the date fixed and adjust the scope (if possible)
+and limit the optionality exploration accordingly,
 and decide ahead of time which phase(s) you are willing to leave on the other side of of that deadline.
 This also requires us to collectively decide which things are "real" deadlines
 and which ones are derived simply from desires, especially arbitrary ones.
 
-<!-- Operations -->
+## Ask the team, and ask often
 
 If you want to know if a given team is at capacity,
 just *ask* them.
@@ -68,7 +69,7 @@ at this moment,
 how they are feeling and what is ahead of them.
 But the days of being able to derive at a next quarter level what your
 capacity is,
-given epics that transition from one quarter to the next,
+given exercises like moving unfinished epics that transition from one quarter to the next,
 is increasingly difficult to reason about.
 
 A capacity exercise for next quarter has to assume how much each person will get done,
@@ -83,7 +84,7 @@ to the new world where we can implement things so quickly
 that we can technically be "done" while simultaneously being "not done"
 because we are trying out a few different further options based on stakeholder feedback,
 and perhaps (to our detriment) squeezing in that *one last thing*
-that Fred in Accounting wanted to see.[^export-to-excel]
+that someone wanted to see.[^export-to-excel]
 
 At the beginning of the Gen AI boom
 our team realized we needed to talk daily
@@ -93,7 +94,7 @@ and they should be scaled accordingly based on impact and scope.
 Delivering an internal dashboard for your company is not the same shape of activities
 as delivering a customer-facing feature in your products (or perhaps a batch of them at once).
 
-<!-- Refine -->
+## Sequencing holds up when dates don't
 
 The reason I land on sequencing in phases is that an order of items holds up under the kinds of variance
 that breaks plans with exact dates.
@@ -111,7 +112,7 @@ and that feedback is allowed to change the order.
 I would rather re-sort a list after every release
 than defend a date that was set before anyone had used the latest feature(s).
 
-<!-- Diagnose -->
+## Estimates miss in both directions
 
 There are a few things going on that make the old way of estimating fall apart.
 The big things finish early because what made them big was mostly the amount of code.
@@ -163,9 +164,6 @@ can be picked to death by stakeholders with rapid feedback,
 and while that sounds nice on the surface,
 it's not if it's a tug of war between competing viewpoints.[^connect-from-excel]
 
-<!-- TODO(Ryan): your observed example(s) go here. Even an anonymized
-     "built in X, released Y later" would carry this section. -->
-
 Integrations add more time on top of that.
 The moment your work has to connect to a system that another team owns,
 you are waiting on their access requests, their reviews, and their release schedule,
@@ -184,7 +182,7 @@ and what decides how long something takes
 is how many people and systems it touches,
 which has very little to do with how big it looked when someone estimated it.
 
-<!-- Explore -->
+## We were never great at this
 
 None of this is entirely new.
 Douglas Hofstadter wrote cheekily in 1979 that
@@ -214,14 +212,16 @@ I've stopped trying to estimate my way out of the paper bag
 (or if I do, know that I am, in fact, *lying* to you,
 not in a malicious way,
 but simply because you *need* this estimate
-only because someone said so).
-I would so much rather know what we are doing next,
-and ask the team how they are doing,
-and keep each batch small enough that the answer to "when" is usually "soon."
+only because someone asked and you have to provide it).
+I would so much rather know what we are doing *next*,
+and ask the team how *they* are doing,
+and keep each batch small enough that the answer to "when" is usually "*soon*."
 
 ## Footnotes
 
-[^export-to-excel]: Which, if we're being honest with ourselves, is probably the ability to export to Excel.
+[^export-to-excel]: Which, if we're being honest with ourselves,
+    what Fred in Accounting wants to see
+    is probably the ability to export to Excel.
 
 [^photography-analogy]: A friend of mine whose dad is a professional photographer
     said something to me once that has always stuck with me,
