@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Capacity Planning is Weird Now
-date: 2026-12-10 00:00:00
+date: 2026-12-12 00:00:00
 description: >
   I can't estimate my way out of a paper bag these days.
   AI technology has thrown my and other people's ability to estimate way out of whack,
