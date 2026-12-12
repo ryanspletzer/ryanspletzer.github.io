@@ -67,8 +67,7 @@ just *ask* them.
 They will tell you,
 at this moment,
 how they are feeling and what is ahead of them.
-But the days of being able to derive at a next quarter level what your
-capacity is,
+But deriving what your capacity will be next quarter,
 through exercises like moving (or splitting) unfinished epics from one quarter to the next,
 is increasingly difficult to reason about.
 
@@ -213,7 +212,7 @@ If your releases were already waiting on alignment and integrations,
 faster code only makes that wait a bigger share of the schedule.
 
 I've stopped trying to estimate my way out of the paper bag
-(or if I do, know that I am, in fact, *lying* to you,
+(or if I do give you an estimate, know that I am likely *lying* to you,
 not in a malicious way,
 but simply because someone asked *you* for an estimate and you have to provide one).
 I would so much rather know what we are doing *next*,
