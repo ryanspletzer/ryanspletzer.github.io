@@ -25,11 +25,15 @@ on:
 permissions:
   contents: read
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# Deploys (push to main, manual dispatch) share the single "pages" group:
+# only one runs at a time, runs queued between the in-progress and the latest
+# are skipped, and in-progress production deployments are never cancelled.
+# Pull requests each get their own group instead, so PRs opened together
+# cannot cancel each other's required checks; a new push to a PR cancels
+# that PR's superseded run.
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # Fast lint gate: markdown, TypeScript, frontmatter contract, workflows
@@ -101,7 +105,7 @@ jobs:
         run: ./.tag_generator.ps1
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: '3.4'
           bundler-cache: true
@@ -181,7 +185,7 @@ jobs:
         run: ./.tag_generator.ps1
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: '3.4'
           bundler-cache: true
@@ -263,7 +267,7 @@ jobs:
         shell: pwsh
         run: ./.tag_generator.ps1
       - name: Setup Ruby
-        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: '3.4' # Not needed with a .ruby-version file
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
