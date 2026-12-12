@@ -52,6 +52,7 @@ exclude:
   - README.md
   - LICENSE
   - AGENTS.md
+  - STYLE.md
   - plans
   - e2e
   - scripts

@@ -184,6 +184,12 @@ Optional frontmatter fields: `header` (image path), `headerwidth`,
 sitemap `lastmod`, and the Atom `updated` element — all fall back to
 `date` when unset).
 
+### Writing and Editing Posts
+
+`STYLE.md` records the voice and prose rules for posts; read it before drafting or editing one.
+To edit a post in Claude Code, use the `/edit-post` skill (`.claude/skills/edit-post/`),
+which reports numbered findings and changes the file only for the ones Ryan picks.
+
 ### Layouts
 
 - **`post`** — Individual blog posts with date, tags, and TOC
