@@ -47,11 +47,15 @@ markdown: kramdown
 kramdown:
   input: GFM # Enable GitHub Flavored Markdown (fenced code blocks)
   hard_wrap: false
+  # U+FE0E asks for the text glyph; without it phones draw the footnote
+  # back arrow as an emoji.
+  footnote_backlink: "&#8617;&#xfe0e;"
 
 exclude:
   - README.md
   - LICENSE
   - AGENTS.md
+  - STYLE.md
   - plans
   - e2e
   - scripts

@@ -14,6 +14,9 @@
   .panel,
   .sidebar-panel {
     border-radius: 0;
+    // Edge-to-edge panels need less side padding than the floating desktop
+    // card; this matches the nav's gutter so the title and text share an edge.
+    padding-inline: 0.9375rem;
   }
 }
 
