@@ -189,6 +189,16 @@ sitemap `lastmod`, and the Atom `updated` element — all fall back to
 `STYLE.md` records the voice and prose rules for posts; read it before drafting or editing one.
 To edit a post in Claude Code, use the `/edit-post` skill (`.claude/skills/edit-post/`),
 which reports numbered findings and changes the file only for the ones Ryan picks.
+To write the social blurbs for a published post (one for both LinkedIn and Bluesky, one for Mastodon),
+use the `/share-post` skill (`.claude/skills/share-post/`), which checks each one against its length limit
+with `bun scripts/check-blurbs.ts`.
+
+### Branches, Commits, and Pull Requests
+
+The `/git-conventions` skill (`.claude/skills/git-conventions/`) holds this repo's additions
+to the global branch, commit, and pull request rules: the type and scope for each kind of change,
+the checks to run before opening a pull request, and how baseline and CSP changes are handled.
+Read it before branching, committing, or opening a pull request here.
 
 ### Layouts
 
