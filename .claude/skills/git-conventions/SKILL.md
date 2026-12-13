@@ -12,7 +12,8 @@ description: >
 The global rules in `~/.agents/AGENTS.md` still apply in full:
 `<type>/<kebab-slug>` branches, Conventional Commits, signed commits, merge commits only,
 and a pull request body that says what changed, why, and how it was verified.
-This file adds what is specific to the blog and overrides nothing.
+This file adds what is specific to the blog and makes one exception:
+it adds two types to the global list, `post` and `page`, for the site's content.
 
 The fact that shapes everything else is that **merging to `main` publishes**.
 The `jekyll.yml` workflow builds and deploys the site on every push to `main`,
@@ -21,12 +22,15 @@ so a merged pull request is live at <www.spletzer.com> a few minutes later.
 ## Types and scopes
 
 Pick the type by what a reader of the site would notice.
+The content is what the site is for, so it gets its own types:
+`post` for posts and drafts, and `page` for the standalone pages.
+`docs` keeps its usual meaning, documentation about the repo, which a site reader never sees.
 
 | Change | Type and scope | Branch |
 | --- | --- | --- |
-| New or revised draft in `_drafts/` | `docs(drafts)` | `docs/<post-slug>` |
-| Publishing a post, or editing a published one | `docs(posts)` | `docs/<post-slug>` |
-| About, Linkfarm, or other page copy | `docs(pages)` | `docs/<slug>` |
+| New or revised draft in `_drafts/` | `post(draft)` | `post/<post-slug>` |
+| Publishing a post, or editing a published one | `post` | `post/<post-slug>` |
+| About, Linkfarm, 404, or other page copy | `page(<page>)`, such as `page(about)` | `page/<slug>` |
 | `AGENTS.md`, `STYLE.md`, `README.md`, skills | `docs` | `docs/<slug>` |
 | Layouts, includes, or SCSS that add something visible | `feat`, with `(css)` or `(a11y)` where it fits | `feat/<slug>` |
 | A rendering, CSS, or accessibility defect | `fix(css)`, `fix(a11y)`, or `fix` | `fix/<slug>` |
@@ -35,12 +39,16 @@ Pick the type by what a reader of the site would notice.
 | Workflows and CI scripts | `ci` | `ci/<slug>` |
 | Dependency bumps | `chore(deps)` or `chore(deps-dev)` | Dependabot's own |
 
-A post's branch slug is the post's filename slug without the date, such as `docs/capacity-planning-is-weird-now`,
+A post's branch slug is the post's filename slug without the date, such as `post/capacity-planning-is-weird-now`,
 and the same branch carries the post from first draft to publication.
-Older history uses `feat(posts)`, `post/`, and `draft/` for posts; do not copy those.
+A page's branch slug says what is changing, such as `page/add-ai-engineering-to-linkfarm`.
+Older history uses `docs(posts)`, `docs(drafts)`, `feat(posts)`, and `draft/` for posts,
+and `feat/` and `docs(pages)` for pages; do not copy those.
 
-A correction to a published post is still `docs(posts)`, not `fix(posts)`;
+A correction to a published post is still `post`, not `fix(posts)`,
+and a correction to a page is still `page`;
 keep `fix` for defects in how the site builds or renders.
+A change to a page's layout or styling, as opposed to its copy, is `feat` or `fix` as before.
 
 ## Commits
 
@@ -52,7 +60,7 @@ keep `fix` for defects in how the site builds or renders.
 - Keep prose and site changes in separate commits, even on one branch,
   so a post edit never hides inside a CSS diff.
 - Publishing is its own commit: `git mv` the file from `_drafts/` to `_posts/YYYY-MM-DD-<slug>.md`
-  and set `date` in the frontmatter to match, with the subject `docs(posts): publish <title in lower case>`.
+  and set `date` in the frontmatter to match, with the subject `post: publish <title in lower case>`.
 - Regenerated macOS baselines go in their own commit, `chore(e2e): update visual regression baselines`,
   and never in the commit that changed the CSS.
 - Never commit `tag/`, `_site/`, `playwright-report/`, or `test-results/`; they are generated and ignored.
@@ -132,6 +140,8 @@ Use these headings, and leave out the optional ones when they would be empty:
   A pull request with anything under it is opened as a draft.
 - A pull request for a post gives the post's title and one sentence on what it argues,
   and says whether merging publishes it or it stays in `_drafts/`.
+  Its title is `post: publish <title in lower case>` when merging publishes the post,
+  and `post(draft): <title in lower case>` when the post stays in `_drafts/`.
 - A pull request that changes how the site looks includes before and after measurements or screenshots
   at the viewport that changed.
 - The title is the Conventional Commit subject for the pull request as a whole.
