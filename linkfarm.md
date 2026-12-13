@@ -445,6 +445,20 @@ read them:
   Despite that, the foundations here are still valuable
   and give you a footing for interpreting and understanding whatever comes next.
 
+* [Crafting Engineering Strategy: How Thoughtful Decisions Solve Complex Problems](
+  https://craftingengstrategy.com/) — Another book from Will Larson,
+  and a natural follow-up to Staff Engineer, An Elegant Puzzle, and The Engineering Executive's Primer above.
+  It treats strategy as the practice of reproducibly making good decisions,
+  and it lays out the steps for building one:
+  exploring,
+  diagnosis,
+  refining,
+  setting policy,
+  and operations.
+  It also covers tools for refining a strategy,
+  like systems modeling and Wardley mapping,
+  and it grounds all of it in case studies from Uber, Stripe, and Calm.
+
 ## Other
 
 These are books of any other category that don't fit above.
