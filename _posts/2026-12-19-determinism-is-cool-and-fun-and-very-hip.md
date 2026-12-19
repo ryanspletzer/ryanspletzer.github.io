@@ -16,7 +16,7 @@ What most folks are inclined to do is ask their agent to do something on a sched
 but it's more practical in many cases to ask your agent to build an actual program
 that will run on a schedule to do what you want in a deterministic fashion.
 
-I've been playing around with Claude duet, and it's… okay, I would say.
+I've been playing around with Claude Duet, and it's… okay, I would say.
 It's still learning me and we're still figuring each other out,
 with me nudging it in incremental ways to get it to provide me more value
 in the form of saved time or looking for ways to save money, etc.
@@ -26,7 +26,7 @@ if they're not using OAuth and modern constructs, standalone revocable tokens th
 but I digress.
 However, what I think is more interesting is using Claude Code to create a program to handle what I need.
 These agents are hesitant to do exactly what you want,
-but with thoughts and duet and the like,
+but with Claude Duet and the like,
 you have to step through multi-step processes to get them to do what you want,
 and even then they have a lot of safeguards so that they don't wreck a bunch of things.
 
