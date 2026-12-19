@@ -34,7 +34,7 @@ Prior to using these, however, I've gotten so much work done by using Claude cod
 let alone with scheduled tasks now,
 and especially in your personal life where there's no enterprise restrictions,
 you can really do a lot for yourself with programs.
-I do understand how, in some situations, you would want a scheduled task that has some “judgment” attached to it,
+I do understand how, in some situations, you would want a scheduled task that has some "judgment" attached to it,
 so that an LLM can take care of something that doesn't follow a strict rule-based system,
 you can handle a little bit of ambiguity in the scheduled task.
 However, I feel that there are so many types of tasks that don't require this,
@@ -66,7 +66,7 @@ So I effectively had a poor man's dynamic DNS.
 Obviously, this is not for everyone.
 And you have to know a little bit of what you're doing technically,
 but a lot of these things are not that insane to do.
-And honestly might even be “” Safer to implement
+And honestly might even be "safer" to implement
 compared to letting an agent do it who can sometimes be a little erratic.
 
 Determinism is cool and more people need to think about it.
@@ -75,7 +75,7 @@ there's something to be said about humble code running and taking care of a job 
 I think there's a lot of folks out there who have this severe FOMO
 that if they're not building something that has AI in it,
 whether it's a chatbot or an always on agent or an ejective workflow or whatever it might be
-that they're not “” cool.
+that they're not "cool".
 But you know what's cool?
 Programming.
 It always has been, and it always will be.
@@ -97,7 +97,7 @@ But the humble on demand script and scheduled task are readily available to you 
 behind the relative safety of your Internet facing WAN IP.
 Just make sure you patch your router, folks.
 And of course, patch other things too.
-It is no longer “” cool to be riding on an old unpatched version of Windows or your phone's OS
+It is no longer "cool" to be riding on an old unpatched version of Windows or your phone's OS
 or whatever your device may be (unless it's totally disconnected from the internet),
 lest you want a cyber punch in the face.
 
