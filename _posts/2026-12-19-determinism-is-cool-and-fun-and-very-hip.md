@@ -3,7 +3,8 @@ layout: post
 title: Determinism is Cool and Fun and Very Hip
 date: 2026-12-19 00:00:00
 description: >
-  TODO: describe the post.
+  Always-on agents are fun, but for a lot of scheduled work you're better off having an agent
+  write a plain program that does the job the same way every time.
 tags:
   - ai
   - software-engineering
@@ -66,7 +67,7 @@ But when I was running OpenVPN,
 I had the problem of trying to always know what my home IP address was, even if the ISP changed it,
 and I didn't want to pay for a dynamic DNS service
 and have to set up a little routine on some machine to run the client.
-So instead what I did was I set up a "Poor Man's Dynamic DNS in what I thought was a clever kind of way.
+So instead what I did was I set up a "Poor Man's Dynamic DNS" in what I thought was a clever kind of way.
 What I did was I created a script that ran on my home tower
 and once an hour it would get my Internet-facing IP address by querying something like [What's My IP](https://www.whatsmyip.org/)
 (although these days there's probably an elegant way to just query DOH or DOT to get this—I say DOT/DOH explicitly
