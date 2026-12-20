@@ -31,13 +31,13 @@ I've been playing around with Claude Duet, and it's… okay thus far, I would sa
 It's still learning me and we're still figuring each other out,
 with me nudging it in incremental ways to get it to provide me more value
 in the form of saved time or looking for ways to save money, etc.
-I want it to triage my inbox however it seems like it's a little scared,
+I want it to triage my inbox; however, it seems like it's a little scared,
 and I'd be better off with just asking it to generate some filters to put into my email provider
 to delete junk and label certain things.
 Maybe it's just too skittish right now.
 We'll get there eventually.[^agent-passwords]
-However, what I think is more interesting is using Claude Code to create a program to handle what I need,
-thus avoiding the skittishness and me getting exactly what I want.
+But what I think is more interesting is using Claude Code to create a program to handle what I need,
+which avoids the skittishness and gets me exactly what I want.
 These agents are hesitant to do exactly what you want,[^local-ai]
 and with Claude Duet and the like,
 you have to step through multi-step processes to get them to do what you want,
@@ -50,7 +50,7 @@ you can really do a lot for yourself with programs.
 I do understand how, in some situations, you would want a scheduled task that has some "judgment" attached to it,
 so that an LLM can take care of something that doesn't follow a strict rule-based system,
 and can handle a little bit of ambiguity in the scheduled task.
-However, I feel that there are so many types of tasks that don't require this,
+Still, I feel that there are so many types of tasks that don't require this,
 and you can run them a lot more reliably in another way.
 
 Once upon a time,
@@ -62,7 +62,7 @@ I had the problem of trying to always know what my home IP address was, even if 
 and I didn't want to pay for a dynamic DNS service
 and have to set up a little routine on some machine to run the client.
 So instead what I did was I set up a "Poor Man's Dynamic DNS" in what I thought was a clever kind of way.
-What I did was I created a script that ran on my home tower
+I created a script that ran on my home tower
 and once an hour it would get my Internet-facing IP address
 by querying something like [What's My IP](https://www.whatsmyip.org/),[^doh-dot]
 and it would turn around and simply write that IP address into a text file in my OneDrive folder
@@ -78,13 +78,13 @@ Obviously, this type of thing is not for everyone.
 And you have to know a little bit of what you're doing technically,
 but a lot of these things are not that insane to do.
 And honestly, they might even be "safer" to implement
-compared to letting an agent do it who can sometimes be a little erratic.
+compared to letting an agent, who can sometimes be a little erratic, do it.
 
 Determinism is cool and more people need to think about it.
 In this era of people being crazed about agents doing everything,
 there's something to be said about humble code running and taking care of a job the same way every time.
 I think there's a lot of folks out there who have this severe FOMO
-that if they're not building something that has AI in it,
+if they're not building something that has AI in it,
 whether it's a chatbot or an always-on agent or an agentic workflow or whatever it might be,
 that they're not "cool."
 But you know what's cool?
@@ -98,7 +98,7 @@ and then further you can take that up a level by arranging those things to run o
 What I like about this paradigm is it's accessible to pretty much anybody who has a computer lying around.
 Event-driven things, where you need to receive something over the Internet,
 may be a little bit more challenging,
-as it may necessitate setting up some type of machine that's Internet-facing,
+as they may necessitate setting up some type of machine that's Internet-facing,
 perhaps with a simpler and more accessible cloud provider.
 However, there are more and more services that are springing up that can do that kind of thing,
 even short of getting a full-blown AWS or Azure or GCP account,
@@ -113,7 +113,7 @@ and maybe I'm actually getting old, which actually is a relatively provable phen
 and suggesting to people that they go write a scheduled task
 comes across like me telling a youth to put a sticky note on the fridge to buy more eggs
 instead of just adding it to the grocery list in their Notes or Reminders app.
-However, I think there's a lot of people who have things they want to get done
+But I think there's a lot of people who have things they want to get done
 that can be done more quickly and reliably deterministically.
 I don't begrudge folks who are AI-pilled.
 I am arguably one of them, to some degree.
@@ -121,11 +121,11 @@ However, I think I may have been pilled in a way where I want to use AI to get t
 and in the most efficient way, without burning a lot of tokens,
 and to save me *time* (and secondarily, *money*—I say secondarily because I can always make more money,
 but I can't buy more time).
-The unsung (or sung but not sung enough?) hero of the past three years has been using AI for programming,
-and while chatbots are indeed cool,
+The unsung (or sung but not sung enough?) hero of the past three years has been using AI for programming.
+While chatbots are indeed cool,
 I think what's even cooler is the prospect that people, regular people,
-would be able to create their own determinism, and make that easy,
-and if that is easy,
+would be able to create their own determinism, and make that easy.
+If that is easy,
 I don't think they need all this other fuzzy agentic scheduling to do certain types of work.
 The real issue is getting regular people to understand when something is simply a deterministic problem
 versus one that is a non-deterministic problem that may require a bit of judgment from an LLM,
