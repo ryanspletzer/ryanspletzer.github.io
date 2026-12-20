@@ -42,7 +42,7 @@ but I digress.
 However, what I think is more interesting is using Claude Code to create a program to handle what I need,
 thus avoiding the skittishness and me getting exactly what I want.
 These agents are hesitant to do exactly what you want,
-but with Claude Duet and the like,
+and with Claude Duet and the like,
 you have to step through multi-step processes to get them to do what you want,
 and even then they have a lot of safeguards so that they don't wreck a bunch of things.
 
@@ -70,7 +70,7 @@ and have to set up a little routine on some machine to run the client.
 So instead what I did was I set up a "Poor Man's Dynamic DNS" in what I thought was a clever kind of way.
 What I did was I created a script that ran on my home tower
 and once an hour it would get my Internet-facing IP address by querying something like [What's My IP](https://www.whatsmyip.org/)
-(although these days there's probably an elegant way to just query DOH or DOT to get this—I say DOT/DOH explicitly
+(although these days there's probably an elegant way to just query DoH or DoT to get this—I say DoT/DoH explicitly
 because the last thing you want is an open plaintext DNS call getting spoofed
 and suddenly you're connecting to Bad Guy IP Address),
 and it would turn around and simply write that IP address into a text file in my OneDrive folder
