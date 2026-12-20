@@ -35,13 +35,10 @@ I want it to triage my inbox however it seems like it's a little scared,
 and I'd be better off with just asking it to generate some filters to put into my email provider
 to delete junk and label certain things.
 Maybe it's just too skittish right now.
-We'll get there eventually;
-however, I'm still not sure I want to give this thing my actual passwords for actual websites to log into things
-if they're not using OAuth and modern constructs, standalone revocable tokens that are lesser privileged,
-but I digress.
+We'll get there eventually.[^agent-passwords]
 However, what I think is more interesting is using Claude Code to create a program to handle what I need,
 thus avoiding the skittishness and me getting exactly what I want.
-These agents are hesitant to do exactly what you want,
+These agents are hesitant to do exactly what you want,[^local-ai]
 and with Claude Duet and the like,
 you have to step through multi-step processes to get them to do what you want,
 and even then they have a lot of safeguards so that they don't wreck a bunch of things.
@@ -59,22 +56,15 @@ and you can run them a lot more reliably in another way.
 Once upon a time,
 I used to run an OpenVPN server at home,
 initially on a Buffalo router that was awesome, and eventually died,
-and then later on a Raspberry Pi.
-I don't run this anymore because there is the far superior WireGuard standard for VPN these days, first of all,
-but second of all, Tailscale is right there and pretty easy to use
-and in many ways more practical for creating an overlay network for your stuff.
-But when I was running OpenVPN,
+and then later on a Raspberry Pi.[^wireguard-tailscale]
+When I was running OpenVPN,
 I had the problem of trying to always know what my home IP address was, even if the ISP changed it,
 and I didn't want to pay for a dynamic DNS service
 and have to set up a little routine on some machine to run the client.
 So instead what I did was I set up a "Poor Man's Dynamic DNS" in what I thought was a clever kind of way.
 What I did was I created a script that ran on my home tower
-and once an hour it would get my Internet-facing IP address by querying something like [What's My IP](https://www.whatsmyip.org/)
-(although these days there's probably an elegant way to just query
-[DoH](https://en.wikipedia.org/wiki/DNS_over_HTTPS) or [DoT](https://en.wikipedia.org/wiki/DNS_over_TLS)
-to get this—I say DoT/DoH explicitly
-because the last thing you want is an open plaintext DNS call getting spoofed
-and suddenly you're connecting to Bad Guy IP Address),
+and once an hour it would get my Internet-facing IP address
+by querying something like [What's My IP](https://www.whatsmyip.org/),[^doh-dot]
 and it would turn around and simply write that IP address into a text file in my OneDrive folder
 that would get sent to the cloud.
 That way, whenever I wanted to know my home IP address,
@@ -112,16 +102,11 @@ as it may necessitate setting up some type of machine that's Internet-facing,
 perhaps with a simpler and more accessible cloud provider.
 However, there are more and more services that are springing up that can do that kind of thing,
 even short of getting a full-blown AWS or Azure or GCP account,
-and far be it from me to suggest that someone should poke some port forwarding in their router to do this these days,
+and far be it from me to suggest that someone should poke some port forwarding
+in their home router to do this these days,
 given the security landscape.
 But the humble on-demand script and scheduled task are readily available to you inside your home network,
-behind the relative safety of your Internet-facing WAN IP and NAT firewall provided by your router.
-(Just make sure you patch your router, folks.
-And of course, patch other things too.
-It is no longer "cool" as an individual or household
-to be riding on an old unpatched version of Windows or your phone's OS
-or whatever your device may be—unless it's totally disconnected from the Internet—lest
-you want a cyber punch in the face.)
+behind the relative safety of your Internet-facing WAN IP and NAT firewall provided by your router.[^patch-your-router]
 
 Maybe I'm sounding like an old man,
 and maybe I'm actually getting old, which actually is a relatively provable phenomenon,
@@ -148,4 +133,32 @@ and ironically an LLM would be able to figure out from a user's question
 whether or not what they're asking for is something that can be done deterministically
 and steer them in that direction.
 
-Maybe this is a new Claude rule for us all: prefer determinism where possible.
+Maybe this is a new Claude rule for us all:
+"Prefer determinism where possible."
+
+## Footnotes
+
+[^agent-passwords]: I'm still not sure I want to give this thing my actual passwords
+    for actual websites to log into things
+    if they're not using OAuth and modern constructs, with standalone revocable tokens that are lesser privileged.
+
+[^local-ai]: I know, I know, local AI and Hermes, I get it.
+    That is probably a someday thing for me.
+
+[^wireguard-tailscale]: I don't run this anymore
+    because there is the far superior WireGuard standard for VPN these days, first of all,
+    but second of all, Tailscale is right there and pretty easy to use
+    and in many ways more practical for creating an overlay network for your stuff.
+
+[^doh-dot]: These days there's probably an elegant way to just query
+    [DoH](https://en.wikipedia.org/wiki/DNS_over_HTTPS) or [DoT](https://en.wikipedia.org/wiki/DNS_over_TLS)
+    to get this—I say DoT/DoH explicitly
+    because the last thing you want is an open plaintext DNS call getting spoofed
+    and suddenly you're connecting to Bad Guy IP Address.
+
+[^patch-your-router]: Just make sure you patch your router, folks.
+    And of course, patch other things too.
+    It is no longer "cool" as an individual or household
+    to be riding on an old unpatched version of Windows or your phone's OS
+    or whatever your device may be—unless it's totally disconnected from the Internet—lest
+    you want a cyber punch in the face.
