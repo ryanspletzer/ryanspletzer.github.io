@@ -26,21 +26,26 @@ What most folks are inclined to do is ask their agent to do something on a sched
 but it's more practical in many cases to ask your agent to build an actual program
 that will run on a schedule to do what you want in a deterministic fashion.
 
-I've been playing around with Claude Duet, and it's… okay, I would say.
+I've been playing around with Claude Duet, and it's… okay thus far, I would say.
 It's still learning me and we're still figuring each other out,
 with me nudging it in incremental ways to get it to provide me more value
 in the form of saved time or looking for ways to save money, etc.
+I want it to triage my inbox however it seems like it's a little scared,
+and I'd be better off with just asking it to generate some filters to put into my email provider
+to delete junk and label certain things.
+Maybe it's just too skittish right now.
 We'll get there eventually;
-however, I'm still not sure I wanna give this thing my actual passwords for actual websites to log into things
+however, I'm still not sure I want to give this thing my actual passwords for actual websites to log into things
 if they're not using OAuth and modern constructs, standalone revocable tokens that are lesser privileged,
 but I digress.
-However, what I think is more interesting is using Claude Code to create a program to handle what I need.
+However, what I think is more interesting is using Claude Code to create a program to handle what I need,
+thus avoiding the skittishness and me getting exactly what I want.
 These agents are hesitant to do exactly what you want,
 but with Claude Duet and the like,
 you have to step through multi-step processes to get them to do what you want,
 and even then they have a lot of safeguards so that they don't wreck a bunch of things.
 
-Prior to using these, however, I've gotten so much work done by using Claude Code interactively,
+Prior to using things like Duet, however, I've gotten so much work done by using Claude Code interactively,
 let alone with scheduled tasks now,
 and especially in your personal life where there's no enterprise restrictions,
 you can really do a lot for yourself with programs.
@@ -59,11 +64,14 @@ but second of all, Tailscale is right there and pretty easy to use
 and in many ways more practical for creating an overlay network for your stuff.
 But when I was running OpenVPN,
 I had the problem of trying to always know what my home IP address was, even if the ISP changed it,
-and I didn't wanna pay for a dynamic DNS service
+and I didn't want to pay for a dynamic DNS service
 and have to set up a little routine on some machine to run the client.
-So instead what I did was I set up a poor man's dynamic DNS in a clever kind of way.
+So instead what I did was I set up a "Poor Man's Dynamic DNS in what I thought was a clever kind of way.
 What I did was I created a script that ran on my home tower
-and once an hour it would get my Internet-facing IP address by querying something like what's my IP,
+and once an hour it would get my Internet-facing IP address by querying something like [What's My IP](https://www.whatsmyip.org/)
+(although these days there's probably an elegant way to just query DOH or DOT to get this—I say DOT/DOH explicitly
+because the last thing you want is an open plaintext DNS call getting spoofed
+and suddenly you're connecting to Bad Guy IP Address),
 and it would turn around and simply write that IP address into a text file in my OneDrive folder
 that would get sent to the cloud.
 That way, whenever I wanted to know my home IP address,
@@ -73,7 +81,7 @@ I would simply go and check that IP address if the one I was using didn't work,
 and that would tell me that it had changed.
 So I effectively had a poor man's dynamic DNS.
 
-Obviously, this is not for everyone.
+Obviously, this type of thing is not for everyone.
 And you have to know a little bit of what you're doing technically,
 but a lot of these things are not that insane to do.
 And honestly, they might even be "safer" to implement
@@ -85,7 +93,7 @@ there's something to be said about humble code running and taking care of a job 
 I think there's a lot of folks out there who have this severe FOMO
 that if they're not building something that has AI in it,
 whether it's a chatbot or an always-on agent or an agentic workflow or whatever it might be,
-that they're not "cool".
+that they're not "cool."
 But you know what's cool?
 Programming.
 It always has been, and it always will be.
@@ -98,31 +106,34 @@ What I like about this paradigm is it's accessible to pretty much anybody who ha
 Event-driven things, where you need to receive something over the Internet,
 may be a little bit more challenging,
 as it may necessitate setting up some type of machine that's Internet-facing,
-perhaps with a little cloud provider.
+perhaps with a simpler and more accessible cloud provider.
 However, there are more and more services that are springing up that can do that kind of thing,
 even short of getting a full-blown AWS or Azure or GCP account,
 and far be it from me to suggest that someone should poke some port forwarding in their router to do this these days,
 given the security landscape.
 But the humble on-demand script and scheduled task are readily available to you inside your home network,
-behind the relative safety of your Internet-facing WAN IP.
-Just make sure you patch your router, folks.
+behind the relative safety of your Internet-facing WAN IP and NAT firewall provided by your router.
+(Just make sure you patch your router, folks.
 And of course, patch other things too.
-It is no longer "cool" to be riding on an old unpatched version of Windows or your phone's OS
-or whatever your device may be (unless it's totally disconnected from the Internet),
-lest you want a cyber punch in the face.
+It is no longer "cool" as an individual or household
+to be riding on an old unpatched version of Windows or your phone's OS
+or whatever your device may be—unless it's totally disconnected from the Internet—lest
+you want a cyber punch in the face.)
 
 Maybe I'm sounding like an old man,
 and maybe I'm actually getting old, which actually is a relatively provable phenomenon,
 and suggesting to people that they go write a scheduled task
 comes across like me telling a youth to put a sticky note on the fridge to buy more eggs
-instead of just adding it to the grocery list in their notes or reminders app.
-However, I think there's a lot of people who have things they wanna get done
+instead of just adding it to the grocery list in their Notes or Reminders app.
+However, I think there's a lot of people who have things they want to get done
 that can be done more quickly and reliably deterministically.
 I don't begrudge folks who are AI-pilled.
-I am arguably one of them.
+I am arguably one of them, to some degree.
 However, I think I may have been pilled in a way where I want to use AI to get things done in the best way possible
-and in the most efficient way, without burning a lot of tokens.
-The unsung hero of the past three years has been using AI for programming,
+and in the most efficient way, without burning a lot of tokens,
+and to save me *time* (and secondarily, *money*—I say secondarily because I can always make more money,
+but I can't buy more time).
+The unsung (or sung but not sung enough?) hero of the past three years has been using AI for programming,
 and while chatbots are indeed cool,
 I think what's even cooler is the prospect that people, regular people,
 would be able to create their own determinism, and make that easy,
