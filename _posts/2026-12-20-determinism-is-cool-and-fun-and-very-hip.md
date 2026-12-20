@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Determinism is Cool and Fun and Very Hip
-date: 2026-12-19 00:00:00
+date: 2026-12-20 00:00:00
 description: >
   Always-on agents are fun, but for a lot of scheduled work you're better off having an agent
   write a plain program that does the job the same way every time.
