@@ -5,8 +5,18 @@ date: 2026-12-19 00:00:00
 description: >
   TODO: describe the post.
 tags:
+  - ai
   - software-engineering
+header: /assets/images/Wright_of_Derby_The_Orrery.jpg
 ---
+
+![Joseph Wright of Derby's 18th-century painting A Philosopher Lecturing on the Orrery:
+a grey-haired lecturer in a red robe stands over a clockwork model of the solar system in a darkened room,
+while two children and several adults gather around it,
+their faces lit by the lamp that stands in for the sun.](
+    /assets/images/Wright_of_Derby_The_Orrery.jpg)
+*A Philosopher Lecturing on the Orrery, Joseph Wright of Derby, public domain, via [Wikimedia Commons](
+    https://commons.wikimedia.org/wiki/File:Wright_of_Derby,_The_Orrery.jpg).*
 
 Non-deterministic, always-on agents are fun,
 but what's even more fun is using agents to make deterministic programs
