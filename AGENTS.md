@@ -189,7 +189,7 @@ sitemap `lastmod`, and the Atom `updated` element — all fall back to
 `STYLE.md` records the voice and prose rules for posts; read it before drafting or editing one.
 To edit a post in Claude Code, use the `/edit-post` skill (`.claude/skills/edit-post/`),
 which reports numbered findings and changes the file only for the ones Ryan picks.
-To write the social blurbs for a published post (one for both LinkedIn and Bluesky, one for Mastodon),
+To write the social blurbs for a published post (one each for LinkedIn, Bluesky, and Mastodon),
 use the `/share-post` skill (`.claude/skills/share-post/`), which checks each one against its length limit
 with `bun scripts/check-blurbs.ts`.
 
