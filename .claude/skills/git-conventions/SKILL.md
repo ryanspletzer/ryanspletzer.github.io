@@ -9,7 +9,7 @@ description: >
 
 # Git conventions for this repo
 
-The global rules in `~/.agents/AGENTS.md` still apply in full:
+The global rules in the `house-rules` skill (`house-baseline` plugin) still apply in full:
 `<type>/<kebab-slug>` branches, Conventional Commits, signed commits, merge commits only,
 and a pull request body that says what changed, why, and how it was verified.
 This file adds what is specific to the blog and makes one exception:
