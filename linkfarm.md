@@ -459,6 +459,19 @@ read them:
   like systems modeling and Wardley mapping,
   and it grounds all of it in case studies from Uber, Stripe, and Calm.
 
+* [Wardley Maps](https://medium.com/wardleymaps) — Simon Wardley's book on the mapping technique that bears his name,
+  which he published for free under a Creative Commons license.
+  Crafting Engineering Strategy above uses Wardley mapping as one of its tools for refining a strategy,
+  and this is the source material for it.
+  A map starts from a user need,
+  lays out the chain of components that serve that need,
+  and places each component by how evolved it is,
+  from genesis through custom-built and product to commodity.
+  The book builds the rest of its approach to strategy on top of the map:
+  the climatic patterns that move components along that axis,
+  the doctrine that applies in any landscape,
+  and the gameplay that depends on where things sit.
+
 ## Other
 
 These are books of any other category that don't fit above.
