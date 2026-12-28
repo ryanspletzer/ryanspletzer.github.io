@@ -83,19 +83,35 @@ function fail(message: string): never {
   process.exit(2);
 }
 
+const ENTITIES: Record<string, string> = {
+  "&amp;": "&",
+  "&quot;": '"',
+  "&#39;": "'",
+  "&#039;": "'",
+  "&nbsp;": " ",
+  "&lt;": "<",
+  "&gt;": ">",
+};
+
 // Commons metadata values are HTML fragments; reduce one to plain text.
+// The result is pasted into a post, where kramdown renders raw HTML, so
+// no markup may survive: tags are removed until none are left (removing
+// one can join the halves of another), entities are decoded in a single
+// pass (so "&amp;lt;" becomes "&lt;", not "<"), and any angle bracket
+// left over, including a decoded one, is dropped.
 function plainText(value: unknown): string {
   if (typeof value !== "string") {
     return "";
   }
-  return value
-    .replace(/<[^>]*>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
+  let text = value;
+  let previous: string;
+  do {
+    previous = text;
+    text = text.replace(/<[^>]*>/g, "");
+  } while (text !== previous);
+  return text
+    .replace(/&(?:amp|quot|#0?39|nbsp|lt|gt);/g, (entity) => ENTITIES[entity])
+    .replace(/[<>]/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
