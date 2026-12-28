@@ -32,14 +32,14 @@ Luke protests this act, exclaiming about "the sacred Jedi texts," and Yoda is un
 >
 > Yoda: "Page-turners they were not."
 >
-> \- *Yoda, [Star Wars: The Last Jedi](https://www.youtube.com/watch?v=8lJj_zgMOrI&t=63s)*
+> \- *[Star Wars: The Last Jedi](https://www.youtube.com/watch?v=8lJj_zgMOrI&t=63s)*
 
-I think a lot of us treat our software engineering books the way Luke treated that library:
+I think a lot of us treat our software engineering books the way the Jedi treated that library:
 we revere them, we keep them on a shelf, and we haven't read them.
 Now that agents write the code, it's tempting to let the tree burn.
-The books matter more now, though, because AI amplifies what the person driving it already knows.
+The books matter more than ever now, though, because your results with AI amplify the principles you bring. (Or don't.)
 
-I implore you: Read your books.
+I implore you: Read your books.[^meat-pudding]
 I mean the foundational ones for whatever kind of work you do,
 whose ideas were already old when the current tools arrived,
 like [*The DevOps Handbook*](https://itrevolution.com/book/the-devops-handbook/)
@@ -52,7 +52,8 @@ Allow yourself to skim.
 A technical book still counts if you haven't read every page of it in order,
 and Yoda was right that page-turners they are not.[^dns-and-bind]
 I got that permission from Will Larson—in a book of all things!
-His book *Crafting Engineering Strategy* has a chapter on [exploring](https://lethain.com/exploring-for-strategy/)
+His recent work *Crafting Engineering Strategy* has a chapter
+on [exploring](https://lethain.com/exploring-for-strategy/)
 that says, "I highly encourage getting comfortable with skimming books."
 Mortimer Adler's [*How to Read a Book*](https://en.wikipedia.org/wiki/How_to_Read_a_Book)
 treats systematic skimming as a level of reading in its own right, which he calls inspectional reading:
@@ -78,7 +79,7 @@ What it won't reliably do is stop you when the release has grown too big,
 when nothing is testing the output,
 or when the architecture is backing you into a corner.
 
-The models have read every one of these books, and more closely than any of us have.
+The models have likely read every one of these books, and more closely than any of us have.
 That doesn't help much,
 because the agent works from what you ask for,
 and you can only ask for the principles you know about.
@@ -177,15 +178,22 @@ Yoda has one more thing to say while the tree burns:
 It's easy to hear that line as permission to skip the reading.
 But near the end of the film there's a shot of a drawer on the Millennium Falcon,
 and the books are in it.
-Rey possessed everything in that library because she had taken the books with her.
+Rey possessed everything in that library because she had taken the books with
+And presumably, she is going to read them.[^the-star-wars-illiterate]
 
 So read your books.
-Skim them if you have to, since page-turners they are not,
+Skim them if you have to (since page-turners they are not),
 and keep them within reach the way Rey did.
 
 ## Footnotes
 
-[^amazing-movie]: Which is an amazing movie. Fight me.
+[^amazing-movie]: Which is an amazing movie, by the way. Fight me.
+
+[^meat-pudding]: ["If you don't eat yer meat, you can't have any pudding!"](https://en.wikipedia.org/wiki/Another_Brick_in_the_Wall)
 
 [^dns-and-bind]: I say this with love as someone who read all of *DNS and BIND*,
     which was a long slog.
+
+[^the-star-wars-illiterate]: Although there are a hilarious amount of theories out there
+    that everyone in the Star Wars universe is
+    [functionally illiterate](https://reactormag.com/most-citizens-of-the-star-wars-galaxy-are-probably-totally-illiterate/).
