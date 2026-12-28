@@ -148,7 +148,7 @@ and knowing which rules are worth writing down often is informed by the books.
 You could alternatively interpret "non-standard coding practices" as
 "practices that are outside of the statistical average,"
 and I can pretty much guarantee you that striving for what the mean is from these models
-is NOT what you want.
+is NOT the epitome of best practices.
 
 A few years ago, before any of these tools existed, I built an event-sourced system.
 It needed a history of the changes to its objects and of the jobs that ran over them,
