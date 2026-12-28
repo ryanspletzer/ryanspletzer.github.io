@@ -95,10 +95,14 @@ what you ask for,
 what you tell it to check,
 and what you've written in the instruction files it reads at the start of every session.
 Each of those is a place where a principle out of a book ends up.
-Small batch flow becomes a rule to keep pull requests small;
+An understanding of git becomes a rule to keep commits and pull requests small,
+which builds up a semantic history for yourself and your agents;
 fast feedback becomes tests and linting that run before the agent calls the work done;
 and bounded contexts become the module boundaries
 that let more than one agent work in a codebase without colliding.
+The first of those took two kinds of knowledge:
+I had worked enough with AI and semantic search to see what an agent could do with that history,
+and I understood git itself from reading [*Pro Git*](https://git-scm.com/book/en/v2).
 
 Better input is not the same as more input.
 A [study of `AGENTS.md` files](https://arxiv.org/abs/2602.11988) found that agents do follow the instructions in them,
@@ -108,11 +112,13 @@ What the authors did find the files useful for was "specifying non-standard codi
 the things an agent would not do on its own.
 A rule like ["Prefer determinism where possible"](/2026/12/determinism-is-cool-and-fun-and-very-hip/)
 earns its place in the file for that reason,
-as does the rule to keep pull requests small,
 and knowing which rules are worth writing down comes from the books.
 
 A few years ago, before any of these tools existed, I built an event-sourced system.
-What steered it was a combination of the SOLID principles, *Domain-Driven Design*,
+It needed a history of the changes to its objects and of the jobs that ran over them,
+and it needed to be loosely coupled, with message queues shuffling jobs out to workers.
+Events in a database with change feeds helped to stitch it all together.
+What steered the design was a combination of the SOLID principles, *Domain-Driven Design*,
 and [*Microsoft .NET - Architecting Applications for the Enterprise*](
 https://www.amazon.com/Microsoft-NET-Architecting-Applications-Enterprise/dp/0735685355).
 If I were starting that system fresh today, I'd want the principles from those same books steering the agent.
@@ -126,11 +132,6 @@ and that LLMs "actively reward existing top tier software engineering practices.
 The 2025 DORA report came to the same conclusion about teams:
 ["AI doesn't fix a team; it amplifies what's already there."](
 https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report)
-The year before, the [2024 report](
-https://dora.dev/research/2024/dora-report/2024-dora-accelerate-state-of-devops-report.pdf)
-had wondered whether AI "may have caused the field to forget one of DORA's most basic principles—the
-importance of small batch sizes,"
-and the 2025 report lists working in small batches among the seven capabilities that magnify AI's benefits.
 
 Writing the code by hand used to teach you the concepts behind it as you went,
 and some of that teaching goes away when an agent does the writing.
@@ -141,11 +142,9 @@ compared to 67% for the group that coded by hand.
 The AI users who still scored well were the ones who asked for explanations and posed conceptual questions,
 which is easier to do when a book has already told you which questions exist.
 
-The engineers at Bloomberg behind [Pomona](https://arxiv.org/html/2606.06752v3)
-built an agent that opens deliberately tiny pull requests
-and arrived at small batch flow by way of Kaizen.
-Their paper never mentions batch size or *The DevOps Handbook*;
-the source it cites for the idea is Masaaki Imai's *Kaizen*, which came out in 1986.
+The engineers at Bloomberg behind [Pomona](https://arxiv.org/html/2606.06752v3),
+the agent I [wrote about](/2026/11/rediscovering-small-batch-flow/) that opens deliberately tiny pull requests,
+cite as the source of the idea Masaaki Imai's *Kaizen*, which came out in 1986.
 The principle had been sitting in a book for forty years before anyone needed it for agents.
 
 Yoda has one more thing to say while the tree burns:
