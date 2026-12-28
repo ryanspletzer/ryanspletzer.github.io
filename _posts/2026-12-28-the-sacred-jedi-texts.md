@@ -9,7 +9,16 @@ description: >
 tags:
   - ai
   - software-engineering
+header: /assets/images/Berruguete_ordeal.jpg
 ---
+
+![Pedro Berruguete's 15th-century painting Saint Dominic and the Albigensians:
+in a stone hall, a man feeds books into a fire with a long iron while another kneels with a book raised over his head,
+and one gilt-bound book floats in the air above the flames, unburned,
+as Saint Dominic points to it and a crowd in brocade robes looks up.](
+    /assets/images/Berruguete_ordeal.jpg)
+*Saint Dominic and the Albigensians, Pedro Berruguete, public domain, via [Wikimedia Commons](
+    https://commons.wikimedia.org/wiki/File:Berruguete_ordeal.jpg).*
 
 In *The Last Jedi*, Luke Skywalker walks up to the ancient tree on Ahch-To with a torch,
 intending to burn it down along with the founding books of the Jedi Order kept inside it.
