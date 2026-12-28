@@ -14,6 +14,7 @@ The global rules in the `house-rules` skill (`house-baseline` plugin) still appl
 and a pull request body that says what changed, why, and how it was verified.
 This file adds what is specific to the blog and makes one exception:
 it adds two types to the global list, `post` and `page`, for the site's content.
+Pass them to a scripted format check with `--type`, as in "Opening the pull request" below.
 
 The fact that shapes everything else is that **merging to `main` publishes**.
 The `jekyll.yml` workflow builds and deploys the site on every push to `main`,
@@ -90,6 +91,23 @@ layouts, includes, SCSS, `assets/css/`, `assets/images/`, both config files, the
 the fixture page, the two posts the suite screenshots, `e2e/`, and the lockfiles.
 A new post or an About or Linkfarm edit is outside it and needs no baseline update.
 
+A new image in `assets/images/` that only a new post uses is the exception:
+it matches the filter, but the test build never renders the post, so skip the local visual run for it.
+Every post has its own image, so this is the usual case when publishing.
+CI still runs the suite on the pull request.
+
+## Opening the pull request
+
+Open it with the `open-pr` skill (`pr-flow` plugin), and always pass `--type post --type page`
+so its format check accepts this repo's two added types.
+Do not pass `--no-house-rules`; the rest of the format still applies here.
+
+Commits here are made one logical change at a time as the work goes,
+so the branch usually holds everything by the time a pull request is wanted.
+In that case pass `--no-commit`, with the title from "Pull request body" below in `--title`:
+the script pushes the branch and opens the pull request without making a commit.
+Name files for it to commit only when Ryan asks for a commit and a pull request in one step.
+
 ## Visual baselines
 
 When a change is meant to alter a screenshot:
@@ -137,7 +155,7 @@ Use these headings, and leave out the optional ones when they would be empty:
 - "How it was verified" names the commands that were run and their results, with counts where there are any
   (`62 passed, 4 skipped`), and says which checks were not run and why.
 - "Outstanding" lists what must happen before merge, such as the Linux baselines.
-  A pull request with anything under it is opened as a draft.
+  A pull request with anything under it is opened as a draft (`--draft`).
 - A pull request for a post gives the post's title and one sentence on what it argues,
   and says whether merging publishes it or it stays in `_drafts/`.
   Its title is `post: publish <title in lower case>` when merging publishes the post,
@@ -150,7 +168,7 @@ Use these headings, and leave out the optional ones when they would be empty:
 
 ## Merging and after
 
-- Do not merge unless Ryan asks; when he does, use the `/merge` skill.
+- Do not merge unless Ryan asks; when he does, use the `merge-pr` skill (`pr-flow` plugin).
 - Since merging publishes, a post's pull request is merged on the day in the post's `date`.
   Jekyll skips posts dated in the future, so a post merged early stays hidden until a later build,
   and one merged late shows an old date.
