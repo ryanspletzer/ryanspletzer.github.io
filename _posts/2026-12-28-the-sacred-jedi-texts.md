@@ -20,17 +20,19 @@ as Saint Dominic points down at the fire and men in brocade robes look up at the
 *Saint Dominic and the Albigensians, Pedro Berruguete, public domain, via [Wikimedia Commons](
     https://commons.wikimedia.org/wiki/File:Berruguete_ordeal.jpg).*
 
-In *The Last Jedi*,[^amazing-movie] Luke Skywalker walks up to the ancient tree on Ahch-To with a torch,
-intending to burn it down along with the founding books of the Jedi Order kept inside it.
+In *The Last Jedi*,[^amazing-movie] a grizzled Luke Skywalker walks up to the ancient tree on Ahch-To with a torch,
+intending to burn it down, along with the founding tomes of the Jedi Order store inside of it.
 He hesitates,
-and the ghost of Yoda calls down a bolt of lightning and burns the tree himself.
-Luke protests on behalf of "the sacred Jedi texts," and Yoda is unbothered:
+and at that moment the ghost of Yoda calls down a bolt of lightning and burns the tree down himself.
+Luke protests this act, exclaiming about "the sacred Jedi texts," and Yoda is unfazed:
 
-> "Oh, read them, have you? Page-turners they were not."
+> Yoda: "Oh, read them, have you?"
+>
+> Luke: "Well, I mean..."
+>
+> Yoda: "Page-turners they were not."
 >
 > \- *Yoda, [Star Wars: The Last Jedi](https://www.youtube.com/watch?v=8lJj_zgMOrI&t=63s)*
-
-Luke's whole answer to the question is "Well, I…"
 
 I think a lot of us treat our software engineering books the way Luke treated that library:
 we revere them, we keep them on a shelf, and we haven't read them.
