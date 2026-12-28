@@ -3,8 +3,8 @@ layout: post
 title: The Sacred Jedi Texts
 date: 2026-12-28 00:00:00
 description: >
-  The foundational software engineering books matter more now that agents write the code,
-  because the person driving still has to supply the principles.
+  AI amplifies what the person driving already knows,
+  so the foundational software engineering books matter more now that agents write the code.
   Read them, and allow yourself to skim.
 tags:
   - ai
@@ -12,84 +12,73 @@ tags:
 ---
 
 In *The Last Jedi*, Luke Skywalker walks up to the ancient tree on Ahch-To with a torch,
-intending to burn it down along with the founding books of the Jedi Order that are kept inside it.
+intending to burn it down along with the founding books of the Jedi Order kept inside it.
 He hesitates,
-and the ghost of Yoda shows up and calls down a bolt of lightning to burn the tree himself.
+and the ghost of Yoda calls down a bolt of lightning and burns the tree himself.
 Luke protests on behalf of "the sacred Jedi texts," and Yoda is unbothered:
 
 > "Oh, read them, have you? Page-turners they were not."
 >
-> \- *Yoda, Star Wars: The Last Jedi*
+> \- *Yoda, [Star Wars: The Last Jedi](https://www.youtube.com/watch?v=8lJj_zgMOrI&t=63s)*
 
-Luke doesn't give much of an answer to that question.
+Luke gets as far as "Well, I…"
 
 I think a lot of us treat our software engineering books the way Luke treated that library:
-we hold them in reverence, we keep them on a shelf or in a list of things to get to someday,
-and we haven't read them.
-Meanwhile there's a growing sentiment that it's fine to let the tree burn,
-because the agents write the code now.
-
-My advice is to read your software engineering books.
+we revere them, we keep them on a shelf, and we haven't read them.
+Now that agents write the code, it's tempting to let the tree burn.
 
 <!-- Policy -->
 
 Read your books.
-By "your books" I mean the foundational ones for whatever kind of work you do:
-the ones whose ideas were already old when the current tools arrived,
+I mean the foundational ones for whatever kind of work you do,
+whose ideas were already old when the current tools arrived,
 like [*The DevOps Handbook*](https://itrevolution.com/book/the-devops-handbook/)
 and [*Domain-Driven Design*](https://www.amazon.com/dp/0321125215),
 along with the newer ones that carry those ideas forward,
 like [*Vibe Coding*](https://itrevolution.com/product/vibe-coding-book/).
 I keep a running list of mine on the [Linkfarm](/linkfarm/) page.
-I would hold to this most firmly at the moment it seems least necessary,
-which is when an agent can produce the code for you in minutes.
 
 <!-- Operations -->
 
 Allow yourself to skim.
-I think what stops a lot of folks is the idea
-that a technical book only counts if you read every page of it in order.
-Yoda was right that page-turners they are not.[^dns-and-bind]
-Some books make their point in the first few chapters and spend the rest on case studies,
-and some are references where reading the entirety was never necessary.
-A skim still leaves you knowing what the book covers and where it covers it,
-so that when the problem shows up in your work,
+A technical book doesn't only count if you read every page of it in order,
+and Yoda was right that page-turners they are not.[^dns-and-bind]
+Mortimer Adler's [*How to Read a Book*](https://en.wikipedia.org/wiki/How_to_Read_a_Book)
+treats systematic skimming as a level of reading in its own right:
+you go through a book in a limited amount of time to learn what it is about and how it is laid out.
+A skim leaves you knowing what the book covers and where,
+so that when the problem shows up in your work
 you know which chapter to go back to and read properly.
 
-Skimming does have a way of going wrong, and I've done it.
+Skimming can go wrong, and I've done it.
 When I [first flipped through *Vibe Coding*](/2026/06/its-the-devops-handbook-all-over-again/),
 I decided that I already knew what was in it, and I put it down for months.
-I was wrong about that,
-so I'd say to skim in order to find out what a book has in it,
-and to be suspicious of a skim that concludes you have nothing to learn from it.
+Be suspicious of a skim that concludes you have nothing to learn.
 
-Reading as a team helps as well.
-Back in 2018 my manager took our team through *The DevOps Handbook*,
-which put the same practices in front of everyone on the team at once.
+Reading as a team helps too.
+In 2018 my manager took our team through *The DevOps Handbook*,
+which put the same practices in front of all of us at once.
 
 <!-- Diagnosis -->
 
-The reason I'm pressing on this now is that I see a lot of people driving without principles.
-I mean driving in the sense I used in that same post:
-agents let you move at 100 miles per hour,
-and anyone can get behind the wheel now, engineer and non-engineer alike.
+I'm pressing on this now because I see a lot of people driving without principles.
+Agents let you move at 100 miles per hour,
+and anyone can get behind the wheel, engineer and non-engineer alike.
 An agent will build whatever you ask for at that speed.
 What it won't reliably do is stop you when the release has grown too big,
 when nothing is testing the output,
 or when the architecture is backing you into a corner.
 
-The models have read every one of these books, for what it's worth,
-and probably more closely than any of us have.
-But in my experience an agent applies the principles you ask it to apply,
-and you can only ask for the ones you know about.
-Without them, people end up learning the principles the expensive way, by crashing the car,
-or they don't learn them at all and conclude that the tools don't work.
-It's how you get [twenty guesses in one release](/2026/11/rediscovering-small-batch-flow/),
-and it's a good part of why individuals feel faster while their teams ship about the same amount as before.
+The models have read every one of these books, and more closely than any of us have.
+That doesn't help much,
+because the agent works from what you ask for,
+and you can only ask for the principles you know about.
+Without them you get [twenty guesses in one release](/2026/11/rediscovering-small-batch-flow/),
+and you learn the principles the expensive way, by crashing the car.
 
 <!-- Refine -->
 
-What I keep finding is that projects improve with better input.
+Projects improve with better input.
 With an agent, the input is everything you bring to it:
 how you break the work down,
 what you ask for,
@@ -100,49 +89,53 @@ Small batch flow becomes a rule to keep pull requests small;
 fast feedback becomes tests and linting that run before the agent calls the work done;
 and bounded contexts become the module boundaries
 that let more than one agent work in a codebase without colliding.
-The rule I floated [last week](/2026/12/determinism-is-cool-and-fun-and-very-hip/),
-"Prefer determinism where possible,"
-is the same move:
-a principle written down where the agent will read it.
+
+Better input is not the same as more input.
+A [study of `AGENTS.md` files](https://arxiv.org/abs/2602.11988) found that agents do follow the instructions in them,
+but that adding these files did not generally improve task success and raised inference cost by over 20%,
+with repository overviews being the least helpful part.
+A specific rule like ["Prefer determinism where possible"](/2026/12/determinism-is-cool-and-fun-and-very-hip/)
+earns its place in the file, and knowing which rules are worth writing down comes from the books.
 
 <!-- TODO(Ryan): a concrete project of yours where better input visibly improved the result would go here. -->
-
-The weeks where I've moved fastest on my own projects
-were the ones where the tests and CI were already in place,
-and I knew to put them in place because I had read about why they matter
-long before there was an agent to hand them to.
 
 <!-- Exploration -->
 
 The evidence from others points the same way.
-Gene Kim and Steve Yegge wrote *Vibe Coding* for the AI era,
-and it spends much of its length restating the fast flow and fast feedback of *The DevOps Handbook*.
-Gergely Orosz
-[observed](https://newsletter.pragmaticengineer.com/p/slow-down-to-speed-up)
-that individual productivity is up while team productivity is flat.
-The [2024 DORA report](https://dora.dev/research/2024/dora-report/2024-dora-accelerate-state-of-devops-report.pdf)
+Simon Willison [wrote](https://simonwillison.net/2025/Oct/7/vibe-engineering/)
+that "AI tools amplify existing expertise,"
+and that LLMs "actively reward existing top tier software engineering practices."
+The 2025 DORA report came to the same conclusion about teams:
+["AI doesn't fix a team; it amplifies what's already there."](
+https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report)
+Working in small batches is one of the seven capabilities it found AI's benefits depend on,
+a year after the [2024 report](https://dora.dev/research/2024/dora-report/2024-dora-accelerate-state-of-devops-report.pdf)
 wondered whether AI "may have caused the field to forget one of DORA's most basic principles—the
-importance of small batch sizes,"
-and the [2025 report](https://dora.dev/research/2025/dora-report/)
-lists working in small batches among the capabilities that AI's benefits depend on.
+importance of small batch sizes."
+
+Anthropic ran a [randomized trial](https://www.anthropic.com/research/AI-assistance-coding-skills)
+with 52 mostly junior engineers.
+The group that used AI assistance averaged 50% on a quiz about the concepts they had just used,
+compared to 67% for the group that coded by hand.
+The AI users who kept their understanding were the ones who asked for explanations and posed conceptual questions,
+which is easier to do when a book has already told you which questions exist.
+
 The engineers behind [Pomona](https://arxiv.org/html/2606.06752v3)
 built an agent that opens deliberately tiny pull requests
 and arrived at small batch flow by way of Kaizen,
 without citing any of the books that had already written it down.
 In each case the principle was sitting in a book before anyone needed it for agents.
 
-<!-- TODO(Ryan): the above reuses sources from your earlier posts; add any other evidence you had in mind. -->
-
 Yoda has one more thing to say while the tree burns:
 
 > "Wisdom they held, but that library contained nothing that the girl Rey does not already possess."
 >
-> \- *Yoda, Star Wars: The Last Jedi*
+> \- *Yoda, [Star Wars: The Last Jedi](https://www.youtube.com/watch?v=8lJj_zgMOrI&t=63s)*
 
 It's easy to hear that line as permission to skip the reading.
 But near the end of the film there's a shot of a drawer on the Millennium Falcon,
 and the books are in it.
-Rey possessed everything in that library because she had taken the books with her before she left.
+Rey possessed everything in that library because she had taken the books with her.
 
 So read your books.
 Skim them if you have to, since page-turners they are not,
