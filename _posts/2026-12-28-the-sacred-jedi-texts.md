@@ -20,7 +20,7 @@ as Saint Dominic points down at the fire and men in brocade robes look up at the
 *Saint Dominic and the Albigensians, Pedro Berruguete, public domain, via [Wikimedia Commons](
     https://commons.wikimedia.org/wiki/File:Berruguete_ordeal.jpg).*
 
-In *The Last Jedi*, Luke Skywalker walks up to the ancient tree on Ahch-To with a torch,
+In *The Last Jedi*,[^amazing-movie] Luke Skywalker walks up to the ancient tree on Ahch-To with a torch,
 intending to burn it down along with the founding books of the Jedi Order kept inside it.
 He hesitates,
 and the ghost of Yoda calls down a bolt of lightning and burns the tree himself.
@@ -182,6 +182,8 @@ Skim them if you have to, since page-turners they are not,
 and keep them within reach the way Rey did.
 
 ## Footnotes
+
+[^amazing-movie]: Which is an amazing movie. Fight me.
 
 [^dns-and-bind]: I say this with love as someone who read all of *DNS and BIND*,
     which was a long slog.
