@@ -15,7 +15,7 @@ header: /assets/images/Berruguete_ordeal.jpg
 ![Pedro Berruguete's 15th-century painting Saint Dominic and the Albigensians:
 in a stone hall, a man feeds books into a fire with a long iron while another kneels with a book raised over his head,
 and one gilt-bound book floats in the air above the flames, unburned,
-as Saint Dominic points to it and a crowd in brocade robes looks up.](
+as Saint Dominic points down at the fire and men in brocade robes look up at the book.](
     /assets/images/Berruguete_ordeal.jpg)
 *Saint Dominic and the Albigensians, Pedro Berruguete, public domain, via [Wikimedia Commons](
     https://commons.wikimedia.org/wiki/File:Berruguete_ordeal.jpg).*
@@ -30,11 +30,12 @@ Luke protests on behalf of "the sacred Jedi texts," and Yoda is unbothered:
 >
 > \- *Yoda, [Star Wars: The Last Jedi](https://www.youtube.com/watch?v=8lJj_zgMOrI&t=63s)*
 
-Luke gets as far as "Well, I…"
+Luke's whole answer to the question is "Well, I…"
 
 I think a lot of us treat our software engineering books the way Luke treated that library:
 we revere them, we keep them on a shelf, and we haven't read them.
 Now that agents write the code, it's tempting to let the tree burn.
+The books matter more now, though, because AI amplifies what the person driving it already knows.
 
 I implore you: Read your books.
 I mean the foundational ones for whatever kind of work you do,
@@ -48,15 +49,13 @@ I keep a running list of mine on the [Linkfarm](/linkfarm/) page.
 Allow yourself to skim.
 A technical book still counts if you haven't read every page of it in order,
 and Yoda was right that page-turners they are not.[^dns-and-bind]
-I got that permission from Will Larson—in
-a book of all things!—whose
-*Crafting Engineering Strategy* has a chapter on [exploring](https://lethain.com/exploring-for-strategy/)
+I got that permission from Will Larson—in a book of all things!
+His *Crafting Engineering Strategy* has a chapter on [exploring](https://lethain.com/exploring-for-strategy/)
 that says, "I highly encourage getting comfortable with skimming books."
 Mortimer Adler's [*How to Read a Book*](https://en.wikipedia.org/wiki/How_to_Read_a_Book)
-treats systematic skimming as a level of reading in its own right:
+treats systematic skimming as a level of reading in its own right, which he calls inspectional reading:
 you go through a book in a limited amount of time to learn what it is about and how it is laid out.
-A skim leaves you knowing what the book covers and where,
-so that when the problem shows up in your work
+After that, when a problem the book covers shows up in your work,
 you know which chapter to go back to and read properly.
 
 Skimming can go wrong, and I've gotten it wrong myself.
@@ -66,11 +65,12 @@ Be suspicious of a skim that concludes you have nothing to learn.
 
 Reading as a team helps too.
 In 2018 my manager took our team through *The DevOps Handbook*,
-which put the same practices in front of all of us at once.
+which put the same practices in front of all of us at once,
+while we were working on initiatives that depended on them.
 
-I'm pressing on this now because I see a lot of people driving without principles.
-Agents let you move at 100 miles per hour,
-and anyone can get behind the wheel, engineer and non-engineer alike.
+I'm pressing on this now because agents let you move at 100 miles per hour,
+anyone can get behind the wheel, engineer and non-engineer alike,
+and I see a lot of people driving without principles.
 An agent will build whatever you ask for at that speed.
 What it won't reliably do is stop you when the release has grown too big,
 when nothing is testing the output,
@@ -80,11 +80,16 @@ The models have read every one of these books, and more closely than any of us h
 That doesn't help much,
 because the agent works from what you ask for,
 and you can only ask for the principles you know about.
-Without them you get [twenty guesses in one release](/2026/11/rediscovering-small-batch-flow/),
+An agent will explain small batch flow well if you ask it to,
+but you have to know that small batch flow exists before you can ask,
+and you have to know what it looks like before you can tell whether the agent kept to it.
+Without those principles you ship twenty features in one release,
+which amounts to [twenty guesses](/2026/11/rediscovering-small-batch-flow/)
+with no way to tell which of them were right,
 and you learn the principles the expensive way, by crashing the car.
 
-Projects improve with better input.
-With an agent, the input is everything you bring to it:
+Projects improve with better input,
+and with an agent the input is everything you bring to it:
 how you break the work down,
 what you ask for,
 what you tell it to check,
@@ -97,10 +102,14 @@ that let more than one agent work in a codebase without colliding.
 
 Better input is not the same as more input.
 A [study of `AGENTS.md` files](https://arxiv.org/abs/2602.11988) found that agents do follow the instructions in them,
-but that adding these files did not generally improve task success and raised inference cost by over 20%,
-with repository overviews being the least helpful part.
-A specific rule like ["Prefer determinism where possible"](/2026/12/determinism-is-cool-and-fun-and-very-hip/)
-earns its place in the file, and knowing which rules are worth writing down comes from the books.
+but that adding the files did not generally improve task success and raised inference cost by over 20% on average.
+Repository overviews, popular as they are, were not helpful.
+What the authors did find the files useful for was "specifying non-standard coding practices,"
+the things an agent would not do on its own.
+A rule like ["Prefer determinism where possible"](/2026/12/determinism-is-cool-and-fun-and-very-hip/)
+earns its place in the file for that reason,
+as does the rule to keep pull requests small,
+and knowing which rules are worth writing down comes from the books.
 
 A few years ago, before any of these tools existed, I built an event-sourced system.
 What steered it was a combination of the SOLID principles, *Domain-Driven Design*,
@@ -117,23 +126,27 @@ and that LLMs "actively reward existing top tier software engineering practices.
 The 2025 DORA report came to the same conclusion about teams:
 ["AI doesn't fix a team; it amplifies what's already there."](
 https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report)
-Working in small batches is one of the seven capabilities it found AI's benefits depend on,
-a year after the [2024 report](https://dora.dev/research/2024/dora-report/2024-dora-accelerate-state-of-devops-report.pdf)
-wondered whether AI "may have caused the field to forget one of DORA's most basic principles—the
-importance of small batch sizes."
+The year before, the [2024 report](
+https://dora.dev/research/2024/dora-report/2024-dora-accelerate-state-of-devops-report.pdf)
+had wondered whether AI "may have caused the field to forget one of DORA's most basic principles—the
+importance of small batch sizes,"
+and the 2025 report lists working in small batches among the seven capabilities that magnify AI's benefits.
 
+Writing the code by hand used to teach you the concepts behind it as you went,
+and some of that teaching goes away when an agent does the writing.
 Anthropic ran a [randomized trial](https://www.anthropic.com/research/AI-assistance-coding-skills)
-with 52 mostly junior engineers.
+with 52 mostly junior engineers who were learning a library that was new to them.
 The group that used AI assistance averaged 50% on a quiz about the concepts they had just used,
 compared to 67% for the group that coded by hand.
-The AI users who kept their understanding were the ones who asked for explanations and posed conceptual questions,
+The AI users who still scored well were the ones who asked for explanations and posed conceptual questions,
 which is easier to do when a book has already told you which questions exist.
 
-The engineers behind [Pomona](https://arxiv.org/html/2606.06752v3)
+The engineers at Bloomberg behind [Pomona](https://arxiv.org/html/2606.06752v3)
 built an agent that opens deliberately tiny pull requests
-and arrived at small batch flow by way of Kaizen,
-without citing any of the books that had already written it down.
-In each case the principle was sitting in a book before anyone needed it for agents.
+and arrived at small batch flow by way of Kaizen.
+Their paper never mentions batch size or *The DevOps Handbook*;
+the source it cites for the idea is Masaaki Imai's *Kaizen*, which came out in 1986.
+The principle had been sitting in a book for forty years before anyone needed it for agents.
 
 Yoda has one more thing to say while the tree burns:
 
