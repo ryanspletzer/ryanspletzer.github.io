@@ -194,6 +194,11 @@ Rey possessed everything in that library because she had taken the books with he
 If you want to go further with AI, or I would argue achieve things of durable value, read your books.
 Skim them if you have to (since page-turners they are not),
 and keep them within reach in your Jedi library.
+*The Last Jedi* was a movie about learning from the past and growing beyond it,
+and it's an apt analogy for the moment we're in now,
+where we are needing to move forward as an industry
+while also bringing the best of what traditional software engineering had to provide
+into our present day practices.
 
 ## Footnotes
 
