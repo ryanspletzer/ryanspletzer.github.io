@@ -83,8 +83,8 @@ or when the architecture is backing you into a corner.
 
 The models have likely incorporated training from every one of these books,
 and more intimately than any of us have.
-That doesn't help much,
-because the agent works from what you ask for,
+That doesn't always help much,
+because the agent works primarily from what you ask for,
 and you can only ask for the principles you know about.
 An agent will explain small batch flow well if you ask it to,
 but you have to know that small batch flow exists before you can ask,
@@ -121,14 +121,17 @@ what you tell it to check,
 and what you've written in the instruction files it reads at the start of every session
 and the skills it lazy loads in throughout.
 Each of those is a place where a principle out of a book ends up.
-An understanding of Git becomes a rule to keep commits and pull requests small
+An understanding of Git coupled with industry practice and reading what others do
+becomes a rule to keep commits and pull requests small
 and following repeatable conventions,
 which builds up a semantic history for yourself and your agents;
 fast feedback becomes tests and linting that run before the agent calls the work done;
 and bounded contexts become the module boundaries
 that let more than one agent work in a codebase without colliding.
-The first of those took two kinds of knowledge:
-I had worked enough with AI and semantic search to see what an agent could do with that history,
+In the case of my Git practices,
+I had worked enough with AI and semantic search
+(and read Chip Huyen's fantastic *[AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/)*)
+to see what an agent could do with enough semantically helpful history,
 and I understood Git itself from reading [*Pro Git*](https://git-scm.com/book/en/v2).
 
 Better input is not the same as more input.
