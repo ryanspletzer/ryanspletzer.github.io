@@ -51,13 +51,15 @@ like [*The DevOps Handbook*](https://itrevolution.com/book/the-devops-handbook/)
 and [*Domain-Driven Design*](https://www.amazon.com/dp/0321125215),
 along with the newer ones that carry those ideas forward,
 like [*Vibe Coding*](https://itrevolution.com/product/vibe-coding-book/).
-I keep a running list of mine on my [Linkfarm](/linkfarm/) page.
+I keep a running list of mine on my [Linkfarm](/linkfarm/) page.[^linkfarm-journey]
 
 Short of dedicated read-throughs, allow yourself to skim.
 A technical book still counts if you haven't read every page of it in order,
 and Yoda was right that "page-turners they are not."[^dns-and-bind]
 I recently gave myself the permission to skim again, courtesy of Will Larson—in a book of all things!
-His recent work *Crafting Engineering Strategy* has a chapter
+His recent work
+*[Crafting Engineering Strategy](https://craftingengstrategy.com/)*
+has a chapter
 on [exploring](https://lethain.com/exploring-for-strategy/)
 that says, "I highly encourage getting comfortable with skimming books."
 Mortimer Adler's [*How to Read a Book*](https://en.wikipedia.org/wiki/How_to_Read_a_Book)
@@ -84,17 +86,18 @@ What it won't reliably do is stop you when the release has grown too big,
 when nothing is testing the output,
 or when the architecture is backing you into a corner.
 
-The models have likely read every one of these books, and more closely than any of us have.
+The models have likely incorporated training from every one of these books,
+and more intimately than any of us have.
 That doesn't help much,
 because the agent works from what you ask for,
 and you can only ask for the principles you know about.
 An agent will explain small batch flow well if you ask it to,
 but you have to know that small batch flow exists before you can ask,
 and you have to know what it looks like before you can tell whether the agent stuck with it.
-Without those principles you ship twenty features in one release,
-which amounts to [twenty guesses](/2026/11/rediscovering-small-batch-flow/)
-with no way to tell which of them were right,
-and you learn the principles the expensive way, by crashing the car.
+Without those principles you might learn the principles the expensive way, by crashing the car.
+Setting aside my flair for dramatic metaphors,
+concretely what this type of careening is more likely to look like
+is a [big ball of mud](https://en.wikipedia.org/wiki/Spaghetti_code#Big_ball_of_mud).
 
 Knowing when a product is done takes principles too.
 I've seen a bad tendency to keep adding things to a library, a module, a tool, or an app,
@@ -120,16 +123,18 @@ and with an agent the input is everything you bring to it:
 how you break the work down,
 what you ask for,
 what you tell it to check,
-and what you've written in the instruction files it reads at the start of every session.
+and what you've written in the instruction files it reads at the start of every session
+and the skills it lazy loads in throughout.
 Each of those is a place where a principle out of a book ends up.
-An understanding of git becomes a rule to keep commits and pull requests small,
+An understanding of Git becomes a rule to keep commits and pull requests small
+and following repeatable conventions,
 which builds up a semantic history for yourself and your agents;
 fast feedback becomes tests and linting that run before the agent calls the work done;
 and bounded contexts become the module boundaries
 that let more than one agent work in a codebase without colliding.
 The first of those took two kinds of knowledge:
 I had worked enough with AI and semantic search to see what an agent could do with that history,
-and I understood git itself from reading [*Pro Git*](https://git-scm.com/book/en/v2).
+and I understood Git itself from reading [*Pro Git*](https://git-scm.com/book/en/v2).
 
 Better input is not the same as more input.
 A [study of `AGENTS.md` files](https://arxiv.org/abs/2602.11988) found that agents do follow the instructions in them,
@@ -139,7 +144,11 @@ What the authors did find the files useful for was "specifying non-standard codi
 the things an agent would not do on its own.
 A rule like ["Prefer determinism where possible"](/2026/12/determinism-is-cool-and-fun-and-very-hip/)
 earns its place in the file for that reason,
-and knowing which rules are worth writing down comes from the books.
+and knowing which rules are worth writing down often comes from and is informed by the books.
+You could alternatively interpret "non-standard coding practices" as
+"practices that are outside of the statistical average,"
+and I can pretty much guarantee you that striving for what the mean is from these models
+is NOT what you want.
 
 A few years ago, before any of these tools existed, I built an event-sourced system.
 It needed a history of the changes to its objects and of the jobs that ran over them,
@@ -194,6 +203,17 @@ and keep them within reach the way Rey did.
 [^amazing-movie]: Which is an amazing movie, by the way. Fight me.
 
 [^meat-pudding]: ["If you don't eat yer meat, you can't have any pudding!"](https://en.wikipedia.org/wiki/Another_Brick_in_the_Wall)
+
+[^linkfarm-journey]: My linkfarm book listings are just one person's journey through software engineering.
+    Your journey can and should look different.
+    And my journey is not done; as I write this I'm fervently reading
+    *[Designing Data-Intensive Applications](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/)*,
+    the second edition,
+    which I've been meaning to get around to for a while since the first edition was out,
+    and it is a great book.
+    And I have the new edition of
+    *[Observability Engineering](https://www.oreilly.com/library/view/observability-engineering-2nd/9781098179915/)*
+    on-deck after that.
 
 [^dns-and-bind]: I say this with love as someone who read all of *DNS and BIND*,
     which was a long slog.
