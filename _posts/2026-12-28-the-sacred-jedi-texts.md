@@ -21,7 +21,8 @@ as Saint Dominic points down at the fire and men in brocade robes look up at the
     https://commons.wikimedia.org/wiki/File:Berruguete_ordeal.jpg).*
 
 In *The Last Jedi*,[^amazing-movie] a grizzled Luke Skywalker walks up to the ancient tree on Ahch-To with a torch,
-intending to burn it down, along with the founding tomes of the Jedi Order store inside of it.
+intending to burn it down along with the founding tomes of the Jedi Order stored inside of it.
+
 He hesitates,
 and at that moment the ghost of Yoda calls down a bolt of lightning and burns the tree down himself.
 Luke protests this act, exclaiming about "the sacred Jedi texts," and Yoda is unfazed:
@@ -35,23 +36,27 @@ Luke protests this act, exclaiming about "the sacred Jedi texts," and Yoda is un
 > \- *[Star Wars: The Last Jedi](https://www.youtube.com/watch?v=8lJj_zgMOrI&t=63s)*
 
 I think a lot of us treat our software engineering books the way the Jedi treated that library:
-we revere them, we keep them on a shelf, and we haven't read them.
-Now that agents write the code, it's tempting to let the tree burn.
-The books matter more than ever now, though, because your results with AI amplify the principles you bring. (Or don't.)
+we revere them, we keep them on a shelf... and we haven't read them.
+Now that agents write the code, it's tempting to let the proverbial tree burn,
+thinking that we've all gained magical Force powers overnight.
+But books matter more than ever now, though, because your results with AI amplify the principles you bring. (Or don't.)
 
-I implore you: Read your books.[^meat-pudding]
+The amount of reverence I have for the O'Reilly and Manning authors (to name just a couple publishers out of many)
+and independent technical writers out there is deep,
+and their writing has helped me out immensely in my career,
+so it should come as no surprise when I implore you: Please read your books.[^meat-pudding]
 I mean the foundational ones for whatever kind of work you do,
 whose ideas were already old when the current tools arrived,
 like [*The DevOps Handbook*](https://itrevolution.com/book/the-devops-handbook/)
 and [*Domain-Driven Design*](https://www.amazon.com/dp/0321125215),
 along with the newer ones that carry those ideas forward,
 like [*Vibe Coding*](https://itrevolution.com/product/vibe-coding-book/).
-I keep a running list of mine on the [Linkfarm](/linkfarm/) page.
+I keep a running list of mine on my [Linkfarm](/linkfarm/) page.
 
-Allow yourself to skim.
+Short of dedicated read-throughs, allow yourself to skim.
 A technical book still counts if you haven't read every page of it in order,
-and Yoda was right that page-turners they are not.[^dns-and-bind]
-I got that permission from Will Larson—in a book of all things!
+and Yoda was right that "page-turners they are not."[^dns-and-bind]
+I recently gave myself the permission to skim again, courtesy of Will Larson—in a book of all things!
 His recent work *Crafting Engineering Strategy* has a chapter
 on [exploring](https://lethain.com/exploring-for-strategy/)
 that says, "I highly encourage getting comfortable with skimming books."
@@ -85,7 +90,7 @@ because the agent works from what you ask for,
 and you can only ask for the principles you know about.
 An agent will explain small batch flow well if you ask it to,
 but you have to know that small batch flow exists before you can ask,
-and you have to know what it looks like before you can tell whether the agent kept to it.
+and you have to know what it looks like before you can tell whether the agent stuck with it.
 Without those principles you ship twenty features in one release,
 which amounts to [twenty guesses](/2026/11/rediscovering-small-batch-flow/)
 with no way to tell which of them were right,
@@ -178,8 +183,7 @@ Yoda has one more thing to say while the tree burns:
 It's easy to hear that line as permission to skip the reading.
 But near the end of the film there's a shot of a drawer on the Millennium Falcon,
 and the books are in it.
-Rey possessed everything in that library because she had taken the books with
-And presumably, she is going to read them.[^the-star-wars-illiterate]
+Rey possessed everything in that library because she had taken the books with her.[^the-star-wars-illiterate]
 
 So read your books.
 Skim them if you have to (since page-turners they are not),
@@ -194,6 +198,7 @@ and keep them within reach the way Rey did.
 [^dns-and-bind]: I say this with love as someone who read all of *DNS and BIND*,
     which was a long slog.
 
-[^the-star-wars-illiterate]: Although there are a hilarious amount of theories out there
+[^the-star-wars-illiterate]: And presumably, she is going to read them,
+    though there are a hilarious amount of theories out there
     that everyone in the Star Wars universe is
     [functionally illiterate](https://reactormag.com/most-citizens-of-the-star-wars-galaxy-are-probably-totally-illiterate/).
