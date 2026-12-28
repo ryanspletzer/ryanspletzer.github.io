@@ -50,7 +50,7 @@ Allow yourself to skim.
 A technical book still counts if you haven't read every page of it in order,
 and Yoda was right that page-turners they are not.[^dns-and-bind]
 I got that permission from Will Larson—in a book of all things!
-His *Crafting Engineering Strategy* has a chapter on [exploring](https://lethain.com/exploring-for-strategy/)
+His book *Crafting Engineering Strategy* has a chapter on [exploring](https://lethain.com/exploring-for-strategy/)
 that says, "I highly encourage getting comfortable with skimming books."
 Mortimer Adler's [*How to Read a Book*](https://en.wikipedia.org/wiki/How_to_Read_a_Book)
 treats systematic skimming as a level of reading in its own right, which he calls inspectional reading:
@@ -87,6 +87,25 @@ Without those principles you ship twenty features in one release,
 which amounts to [twenty guesses](/2026/11/rediscovering-small-batch-flow/)
 with no way to tell which of them were right,
 and you learn the principles the expensive way, by crashing the car.
+
+Knowing when a product is done takes principles too.
+I've seen a bad tendency to keep adding things to a library, a module, a tool, or an app,
+rather than understanding where the logical and sensible seams should be,
+and an agent makes each addition cheap.
+It will add the tenth feature as readily as the first,
+and it won't tell you that the tool already does its job and the new feature belongs somewhere else.
+Where those seams go is what the single responsibility principle in SOLID
+and the bounded contexts in *Domain-Driven Design* are about,
+and you have to know them before you can see that it's time to stop adding.
+
+Mitchell Hashimoto gave a good example of a seam
+[in a conversation with Ryan Peterman](https://www.developing.dev/p/e079-mitchell-hashimoto).
+Mitchell built the Ghostty terminal,
+and his new product, Rex, makes a direct network connection to a remote machine instead of going through SSH.
+He said that people always ask him why he built Rex when he already had Ghostty,
+and his answer was, "I think they're separate. Ghostty is a pure terminal."
+Rex uses libghostty as the terminal emulator underneath it,
+so the terminal stays a terminal and the remote connection work lives in a product of its own.
 
 Projects improve with better input,
 and with an agent the input is everything you bring to it:
