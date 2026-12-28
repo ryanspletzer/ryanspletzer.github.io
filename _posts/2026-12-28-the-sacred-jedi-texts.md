@@ -181,7 +181,6 @@ which is easier to do when a book has already told you which questions exist.
 The engineers at Bloomberg behind [Pomona](https://arxiv.org/html/2606.06752v3),
 the agent I [wrote about](/2026/11/rediscovering-small-batch-flow/) that opens deliberately tiny pull requests,
 cite as the source of the idea Masaaki Imai's *Kaizen*, which came out in 1986.
-The principle had been sitting in a book for forty years before anyone needed it for agents.
 
 Yoda has one more thing to say while the tree burns:
 
@@ -193,10 +192,10 @@ It's easy to hear that line as permission to skip the reading.
 But near the end of the film there's a shot of a drawer on the Millennium Falcon,
 and the books are in it.
 Rey possessed everything in that library because she had taken the books with her.[^the-star-wars-illiterate]
-
+<!--
 So read your books.
 Skim them if you have to (since page-turners they are not),
-and keep them within reach the way Rey did.
+and keep them within reach the way Rey did. -->
 
 ## Footnotes
 
