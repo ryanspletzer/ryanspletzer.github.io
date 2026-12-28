@@ -47,7 +47,7 @@ and their writing has helped me out immensely in my career,
 so it should come as no surprise when I implore you: Please read your books.[^meat-pudding]
 I mean the foundational ones for whatever kind of work you do,
 whose ideas were already old when the current tools arrived,
-like [*The DevOps Handbook*](https://itrevolution.com/book/the-devops-handbook/)
+like [*The DevOps Handbook*](https://itrevolution.com/book/the-devops-handbook/)[^reading-as-a-team]
 and [*Domain-Driven Design*](https://www.amazon.com/dp/0321125215),
 along with the newer ones that carry those ideas forward,
 like [*Vibe Coding*](https://itrevolution.com/product/vibe-coding-book/).
@@ -72,11 +72,6 @@ Skimming can go wrong, and I've gotten it wrong myself.
 When I [first flipped through *Vibe Coding*](/2026/06/its-the-devops-handbook-all-over-again/),
 I decided that I already knew what was in it, and I put it down for months.
 Be suspicious of a skim that concludes you have nothing to learn.
-
-Reading as a team helps too.
-In 2018 my manager took our team through *The DevOps Handbook*,
-which put the same practices in front of all of us at once,
-while we were working on initiatives that depended on them.
 
 I'm pressing on this now because agents let you move at 100 miles per hour,
 anyone can get behind the wheel, engineer and non-engineer alike,
@@ -202,6 +197,11 @@ and keep them within reach the way Rey did. -->
 [^amazing-movie]: Which is an amazing movie, by the way. Fight me.
 
 [^meat-pudding]: ["If you don't eat yer meat, you can't have any pudding!"](https://en.wikipedia.org/wiki/Another_Brick_in_the_Wall)
+
+[^reading-as-a-team]: Reading as a team helps too.
+    In 2018 my manager took our team through *The DevOps Handbook*,
+    which put the same practices in front of all of us at once,
+    while we were working on initiatives that depended on them.
 
 [^linkfarm-journey]: My linkfarm book listings are just one person's journey through software engineering.
     Your journey can and should look different.
