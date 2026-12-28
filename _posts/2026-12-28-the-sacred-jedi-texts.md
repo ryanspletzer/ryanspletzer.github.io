@@ -94,7 +94,7 @@ and you can only ask for the principles you know about.
 An agent will explain small batch flow well if you ask it to,
 but you have to know that small batch flow exists before you can ask,
 and you have to know what it looks like before you can tell whether the agent stuck with it.
-Without those principles you might learn the principles the expensive way, by crashing the car.
+Without those principles in mind you might learn them the expensive way, by crashing the car.
 Setting aside my flair for dramatic metaphors,
 concretely what this type of careening is more likely to look like
 is a [big ball of mud](https://en.wikipedia.org/wiki/Spaghetti_code#Big_ball_of_mud).
@@ -144,7 +144,7 @@ What the authors did find the files useful for was "specifying non-standard codi
 the things an agent would not do on its own.
 A rule like ["Prefer determinism where possible"](/2026/12/determinism-is-cool-and-fun-and-very-hip/)
 earns its place in the file for that reason,
-and knowing which rules are worth writing down often comes from and is informed by the books.
+and knowing which rules are worth writing down often is informed by the books.
 You could alternatively interpret "non-standard coding practices" as
 "practices that are outside of the statistical average,"
 and I can pretty much guarantee you that striving for what the mean is from these models
