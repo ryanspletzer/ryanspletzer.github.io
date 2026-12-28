@@ -35,11 +35,11 @@ Luke protests this act, exclaiming about "the sacred Jedi texts," and Yoda is un
 >
 > \- *[Star Wars: The Last Jedi](https://www.youtube.com/watch?v=8lJj_zgMOrI&t=63s)*
 
-I think a lot of us treat our software engineering books the way the Jedi treated that library:
+I think a lot of us treat our software engineering books the way the Jedi treated their texts in that last dusty library:
 we revere them, we keep them on a shelf... and we haven't read them.
 Now that agents write the code, it's tempting to let the proverbial tree burn,
 thinking that we've all gained magical Force powers overnight.
-But books matter more than ever now, though, because your results with AI amplify the principles you bring. (Or don't.)
+But books matter more than ever now, because your results with AI amplify the principles you bring. (Or don't.)
 
 The amount of reverence I have for the O'Reilly and Manning authors (to name just a couple publishers out of many)
 and independent technical writers out there is deep,
@@ -199,6 +199,6 @@ and keep them within reach the way Rey did.
     which was a long slog.
 
 [^the-star-wars-illiterate]: And presumably, she is going to read them,
-    though there are a hilarious amount of theories out there
+    though there is a hilarious amount of evidence and theories out there
     that everyone in the Star Wars universe is
     [functionally illiterate](https://reactormag.com/most-citizens-of-the-star-wars-galaxy-are-probably-totally-illiterate/).
