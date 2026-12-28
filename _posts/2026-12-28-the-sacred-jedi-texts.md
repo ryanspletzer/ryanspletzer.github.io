@@ -190,16 +190,17 @@ It's easy to hear that line as permission to skip the reading.
 But near the end of the film there's a shot of a drawer on the Millennium Falcon,
 and the books are in it.
 Rey possessed everything in that library because she had taken the books with her.[^the-star-wars-illiterate]
-<!--
-So read your books.
+
+If you want to go further with AI, or I would argue achieve things of durable value, read your books.
 Skim them if you have to (since page-turners they are not),
-and keep them within reach the way Rey did. -->
+and keep them within reach in your Jedi library.
 
 ## Footnotes
 
 [^amazing-movie]: Which is an amazing movie, by the way. Fight me.
 
-[^meat-pudding]: ["If you don't eat yer meat, you can't have any pudding!"](https://en.wikipedia.org/wiki/Another_Brick_in_the_Wall)
+[^meat-pudding]:
+    ["If you don't eat yer meat, you can't have any pudding!"](https://en.wikipedia.org/wiki/Another_Brick_in_the_Wall)
 
 [^reading-as-a-team]: Reading as a team helps too.
     In 2018 my manager took our team through *The DevOps Handbook*,
