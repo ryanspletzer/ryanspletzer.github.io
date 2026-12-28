@@ -91,6 +91,11 @@ layouts, includes, SCSS, `assets/css/`, `assets/images/`, both config files, the
 the fixture page, the two posts the suite screenshots, `e2e/`, and the lockfiles.
 A new post or an About or Linkfarm edit is outside it and needs no baseline update.
 
+A new image in `assets/images/` that only a new post uses is the exception:
+it matches the filter, but the test build never renders the post, so skip the local visual run for it.
+Every post has its own image, so this is the usual case when publishing.
+CI still runs the suite on the pull request.
+
 ## Opening the pull request
 
 Open it with the `open-pr` skill (`pr-flow` plugin), and always pass `--type post --type page`
