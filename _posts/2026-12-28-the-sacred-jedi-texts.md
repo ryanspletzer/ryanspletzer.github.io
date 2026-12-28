@@ -27,9 +27,7 @@ I think a lot of us treat our software engineering books the way Luke treated th
 we revere them, we keep them on a shelf, and we haven't read them.
 Now that agents write the code, it's tempting to let the tree burn.
 
-<!-- Policy -->
-
-Read your books.
+I implore you: Read your books.
 I mean the foundational ones for whatever kind of work you do,
 whose ideas were already old when the current tools arrived,
 like [*The DevOps Handbook*](https://itrevolution.com/book/the-devops-handbook/)
@@ -38,11 +36,13 @@ along with the newer ones that carry those ideas forward,
 like [*Vibe Coding*](https://itrevolution.com/product/vibe-coding-book/).
 I keep a running list of mine on the [Linkfarm](/linkfarm/) page.
 
-<!-- Operations -->
-
 Allow yourself to skim.
-A technical book doesn't only count if you read every page of it in order,
+A technical book still counts if you haven't read every page of it in order,
 and Yoda was right that page-turners they are not.[^dns-and-bind]
+I got that permission from Will Larson—in
+a book of all things!—whose
+*Crafting Engineering Strategy* has a chapter on [exploring](https://lethain.com/exploring-for-strategy/)
+that says, "I highly encourage getting comfortable with skimming books."
 Mortimer Adler's [*How to Read a Book*](https://en.wikipedia.org/wiki/How_to_Read_a_Book)
 treats systematic skimming as a level of reading in its own right:
 you go through a book in a limited amount of time to learn what it is about and how it is laid out.
@@ -50,7 +50,7 @@ A skim leaves you knowing what the book covers and where,
 so that when the problem shows up in your work
 you know which chapter to go back to and read properly.
 
-Skimming can go wrong, and I've done it.
+Skimming can go wrong, and I've gotten it wrong myself.
 When I [first flipped through *Vibe Coding*](/2026/06/its-the-devops-handbook-all-over-again/),
 I decided that I already knew what was in it, and I put it down for months.
 Be suspicious of a skim that concludes you have nothing to learn.
@@ -58,8 +58,6 @@ Be suspicious of a skim that concludes you have nothing to learn.
 Reading as a team helps too.
 In 2018 my manager took our team through *The DevOps Handbook*,
 which put the same practices in front of all of us at once.
-
-<!-- Diagnosis -->
 
 I'm pressing on this now because I see a lot of people driving without principles.
 Agents let you move at 100 miles per hour,
@@ -76,15 +74,13 @@ and you can only ask for the principles you know about.
 Without them you get [twenty guesses in one release](/2026/11/rediscovering-small-batch-flow/),
 and you learn the principles the expensive way, by crashing the car.
 
-<!-- Refine -->
-
 Projects improve with better input.
 With an agent, the input is everything you bring to it:
 how you break the work down,
 what you ask for,
 what you tell it to check,
 and what you've written in the instruction files it reads at the start of every session.
-Each of those is a place where something out of a book ends up.
+Each of those is a place where a principle out of a book ends up.
 Small batch flow becomes a rule to keep pull requests small;
 fast feedback becomes tests and linting that run before the agent calls the work done;
 and bounded contexts become the module boundaries
@@ -99,9 +95,7 @@ earns its place in the file, and knowing which rules are worth writing down come
 
 <!-- TODO(Ryan): a concrete project of yours where better input visibly improved the result would go here. -->
 
-<!-- Exploration -->
-
-The evidence from others points the same way.
+Other people's evidence points the same way.
 Simon Willison [wrote](https://simonwillison.net/2025/Oct/7/vibe-engineering/)
 that "AI tools amplify existing expertise,"
 and that LLMs "actively reward existing top tier software engineering practices."
