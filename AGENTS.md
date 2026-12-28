@@ -192,6 +192,9 @@ which reports numbered findings and changes the file only for the ones Ryan pick
 To write the social blurbs for a published post (one each for LinkedIn, Bluesky, and Mastodon),
 use the `/share-post` skill (`.claude/skills/share-post/`), which checks each one against its length limit
 with `bun scripts/check-blurbs.ts`.
+To find a public domain header image for a post on Wikimedia Commons,
+use the `/find-image` skill (`.claude/skills/find-image/`), which proposes candidates for Ryan to pick from
+and downloads the chosen one with `bun scripts/find-commons-image.ts`.
 
 ### Branches, Commits, and Pull Requests
 
