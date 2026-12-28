@@ -102,7 +102,13 @@ with repository overviews being the least helpful part.
 A specific rule like ["Prefer determinism where possible"](/2026/12/determinism-is-cool-and-fun-and-very-hip/)
 earns its place in the file, and knowing which rules are worth writing down comes from the books.
 
-<!-- TODO(Ryan): a concrete project of yours where better input visibly improved the result would go here. -->
+A few years ago, before any of these tools existed, I built an event-sourced system.
+What steered it was a combination of the SOLID principles, *Domain-Driven Design*,
+and [*Microsoft .NET - Architecting Applications for the Enterprise*](
+https://www.amazon.com/Microsoft-NET-Architecting-Applications-Enterprise/dp/0735685355).
+If I were starting that system fresh today, I'd want the principles from those same books steering the agent.
+I think I'd make something better than what I made then,
+but only because of the principles I bring and because I know what I want to see.
 
 Other people's evidence points the same way.
 Simon Willison [wrote](https://simonwillison.net/2025/Oct/7/vibe-engineering/)
