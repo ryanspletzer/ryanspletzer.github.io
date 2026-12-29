@@ -20,10 +20,10 @@ random.seed(7)
 WIDTH, HEIGHT = 1200, 627  # LinkedIn-recommended large card size
 
 # Site theme (dark)
-BG = (48, 48, 48)          # --color-bg #303030
-TEXT = (231, 233, 234)     # --color-text
-ACCENT = (53, 180, 222)    # --color-accent #35B4DE
-GREEN = (57, 211, 83)      # commit-graph green #39d353
+BG = (48, 48, 48)  # --color-bg #303030
+TEXT = (231, 233, 234)  # --color-text
+ACCENT = (53, 180, 222)  # --color-accent #35B4DE
+GREEN = (57, 211, 83)  # commit-graph green #39d353
 
 # Commit-graph texture, scaled up from the 11px/3px site tile
 CELL_SIZE = 22
@@ -57,7 +57,7 @@ def load_font(size: int, want_bold: bool) -> ImageFont.FreeTypeFont:
             font = ImageFont.truetype(FONT_PATH, size, index=index)
         except OSError:
             break
-        family, style = font.getname()
+        _family, style = font.getname()
         if "Italic" in style:
             continue
         if want_bold and style == "Bold":
@@ -84,7 +84,7 @@ def draw_texture(img: Image.Image) -> None:
             draw.rounded_rectangle(
                 [col * PITCH, y, col * PITCH + CELL_SIZE, y + CELL_SIZE],
                 radius=RADIUS,
-                fill=GREEN + (alpha,),
+                fill=(*GREEN, alpha),
             )
     img.alpha_composite(overlay)
 
@@ -120,7 +120,7 @@ def draw_text(img: Image.Image) -> None:
     )
 
 
-img = Image.new("RGBA", (WIDTH, HEIGHT), BG + (255,))
+img = Image.new("RGBA", (WIDTH, HEIGHT), (*BG, 255))
 draw_texture(img)
 draw_text(img)
 img.convert("RGB").save("assets/images/og-default.png")

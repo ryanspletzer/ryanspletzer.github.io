@@ -1,33 +1,34 @@
 """Generate GitHub-style contribution graph tiling backgrounds."""
 
-from PIL import Image, ImageDraw
 import random
+
+from PIL import Image, ImageDraw
 
 # Reproducible randomness
 random.seed(42)
 
-CELL_SIZE = 11   # square size in px
-GAP = 3          # gap between squares
+CELL_SIZE = 11  # square size in px
+GAP = 3  # gap between squares
 PITCH = CELL_SIZE + GAP  # 14px per cell
-GRID = 20        # 20x20 grid (large enough to hide repetition)
+GRID = 20  # 20x20 grid (large enough to hide repetition)
 TILE_SIZE = GRID * PITCH  # 280px tile
-RADIUS = 2       # border-radius for rounded squares
+RADIUS = 2  # border-radius for rounded squares
 
 # GitHub contribution graph colors (dark mode)
-DARK_BG = (13, 17, 23)         # #0d1117
-DARK_EMPTY = (22, 27, 34)      # #161b22
-DARK_L1 = (14, 68, 41)         # #0e4429
-DARK_L2 = (0, 109, 50)         # #006d32
-DARK_L3 = (38, 161, 65)        # #26a641
-DARK_L4 = (57, 211, 83)        # #39d353
+DARK_BG = (13, 17, 23)  # #0d1117
+DARK_EMPTY = (22, 27, 34)  # #161b22
+DARK_L1 = (14, 68, 41)  # #0e4429
+DARK_L2 = (0, 109, 50)  # #006d32
+DARK_L3 = (38, 161, 65)  # #26a641
+DARK_L4 = (57, 211, 83)  # #39d353
 
 # GitHub contribution graph colors (light mode)
-LIGHT_BG = (235, 237, 240)     # #ebedf0
+LIGHT_BG = (235, 237, 240)  # #ebedf0
 LIGHT_EMPTY = (235, 237, 240)  # #ebedf0
-LIGHT_L1 = (155, 233, 168)     # #9be9a8
-LIGHT_L2 = (64, 196, 99)       # #40c463
-LIGHT_L3 = (48, 161, 78)       # #30a14e
-LIGHT_L4 = (33, 110, 57)       # #216e39
+LIGHT_L1 = (155, 233, 168)  # #9be9a8
+LIGHT_L2 = (64, 196, 99)  # #40c463
+LIGHT_L3 = (48, 161, 78)  # #30a14e
+LIGHT_L4 = (33, 110, 57)  # #216e39
 
 
 def weighted_level() -> int:
@@ -69,7 +70,7 @@ def create_alpha_image(grid: list[list[int]], alpha_map: dict[int, int]) -> Imag
             level = grid[row][col]
             x = col * PITCH
             y = row * PITCH
-            fill = GREEN + (alpha_map[level],)
+            fill = (*GREEN, alpha_map[level])
             draw.rounded_rectangle(
                 [x, y, x + CELL_SIZE, y + CELL_SIZE],
                 radius=RADIUS,

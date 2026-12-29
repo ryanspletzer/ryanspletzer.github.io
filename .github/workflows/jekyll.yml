@@ -25,6 +25,10 @@ on:
 permissions:
   contents: read
 
+env:
+  # Pins the uv binary the lint job installs; bump it with the setup-uv action.
+  UV_VERSION: "0.14.0"
+
 # Deploys (push to main, manual dispatch) share the single "pages" group:
 # only one runs at a time, runs queued between the in-progress and the latest
 # are skipped, and in-progress production deployments are never cancelled.
@@ -67,6 +71,18 @@ jobs:
 
       - name: Check post frontmatter
         run: bun run check:frontmatter
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: false
+
+      # Config in ruff.toml. The version is pinned so a new ruff release cannot
+      # change findings or formatting unasked.
+      - name: Lint Python
+        run: |
+          uvx --exclude-newer "3 days" ruff@0.17.6 check .
+          uvx --exclude-newer "3 days" ruff@0.17.6 format --check .
 
       - name: Lint GitHub Actions workflows
         env:
