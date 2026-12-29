@@ -1,6 +1,7 @@
 {
   "recommendations": [
     "anthropic.claude-code",
+    "charliermarsh.ruff",
     "codezombiech.gitignore",
     "davidanson.vscode-markdownlint",
     "dbaeumer.vscode-eslint",

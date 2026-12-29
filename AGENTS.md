@@ -65,6 +65,11 @@ bun run check:csp
 # silently)
 bun run check:jsonld
 
+# Lint and format-check the Python in scripts/ (config in ruff.toml;
+# every function signature carries type hints)
+uvx --exclude-newer "3 days" ruff@0.17.6 check .
+uvx --exclude-newer "3 days" ruff@0.17.6 format --check .
+
 # Lint GitHub Actions workflows (brew install actionlint)
 actionlint .github/workflows/*.yml
 
@@ -230,7 +235,7 @@ and `listing` for pages that aggregate or index other content.
 manual dispatch:
 
 1. **lint** - Runs markdownlint-cli2, `tsc --noEmit`, the frontmatter
-   contract check, and actionlint (always runs)
+   contract check, ruff on the Python scripts, and actionlint (always runs)
 2. **html-proofer** - Builds the site and verifies internal links, images,
    and scripts resolve (always runs)
 3. **changes** - Detects if visual-related files changed (layouts, includes,
