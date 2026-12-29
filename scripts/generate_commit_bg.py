@@ -30,7 +30,7 @@ LIGHT_L3 = (48, 161, 78)       # #30a14e
 LIGHT_L4 = (33, 110, 57)       # #216e39
 
 
-def weighted_level():
+def weighted_level() -> int:
     """Realistic commit distribution: mostly empty, some active, few intense."""
     r = random.random()
     if r < 0.40:
@@ -45,12 +45,12 @@ def weighted_level():
         return 4  # max
 
 
-def generate_grid():
+def generate_grid() -> list[list[int]]:
     """Pre-generate a grid of levels so both approaches use the same pattern."""
     return [[weighted_level() for _ in range(GRID)] for _ in range(GRID)]
 
 
-def create_alpha_image(grid, alpha_map):
+def create_alpha_image(grid: list[list[int]], alpha_map: dict[int, int]) -> Image.Image:
     """
     Alpha image approach.
 
@@ -79,7 +79,7 @@ def create_alpha_image(grid, alpha_map):
     return img
 
 
-def create_standalone_image(grid, mode="dark"):
+def create_standalone_image(grid: list[list[int]], mode: str = "dark") -> Image.Image:
     """
     Approach 2: Standalone image.
 
