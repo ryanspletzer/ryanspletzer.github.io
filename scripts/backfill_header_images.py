@@ -25,9 +25,7 @@ FRONTMATTER_RE = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*\n", re.DOTALL)
 # Markdown image; the URL may start on its own line with leading whitespace
 # (see the Tiepolo image in the 2026-07-11 post) and may contain one level
 # of balanced parens (e.g. Creation_of_Adam_(cropped)_meme.jpg).
-MD_IMAGE_RE = re.compile(
-    r"!\[[^\]]*\]\(\s*((?:[^()\s]|\([^()\s]*\))+)\s*\)", re.DOTALL
-)
+MD_IMAGE_RE = re.compile(r"!\[[^\]]*\]\(\s*((?:[^()\s]|\([^()\s]*\))+)\s*\)", re.DOTALL)
 HTML_IMAGE_RE = re.compile(r"<img[^>]+src=[\"']([^\"']+)[\"']")
 
 
@@ -55,7 +53,7 @@ def process(post: Path, apply: bool) -> tuple[str, str]:
     if re.search(r"^header:", frontmatter, re.MULTILINE):
         return "skip", "header: already set"
 
-    body = text[match.end():]
+    body = text[match.end() :]
     image = first_local_image(body)
     if image is None:
         if MD_IMAGE_RE.search(body) or HTML_IMAGE_RE.search(body):
@@ -66,10 +64,7 @@ def process(post: Path, apply: bool) -> tuple[str, str]:
         return "skip", f"image file missing: {image}"
 
     if apply:
-        updated = (
-            f"---\n{frontmatter}\nheader: {image}\n---\n"
-            + text[match.end():]
-        )
+        updated = f"---\n{frontmatter}\nheader: {image}\n---\n" + text[match.end() :]
         post.write_text(updated, encoding="utf-8")
     return "backfill", image
 
@@ -77,7 +72,8 @@ def process(post: Path, apply: bool) -> tuple[str, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--apply", action="store_true",
+        "--apply",
+        action="store_true",
         help="write the frontmatter edits (default is dry-run)",
     )
     args = parser.parse_args()
