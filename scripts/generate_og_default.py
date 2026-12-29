@@ -35,7 +35,7 @@ ALPHA = {0: 5, 1: 14, 2: 26, 3: 42, 4: 62}
 FONT_PATH = "/System/Library/Fonts/HelveticaNeue.ttc"
 
 
-def weighted_level():
+def weighted_level() -> int:
     """Same commit-intensity distribution as generate_commit_bg.py."""
     r = random.random()
     if r < 0.40:
@@ -50,7 +50,7 @@ def weighted_level():
         return 4
 
 
-def load_font(size, want_bold):
+def load_font(size: int, want_bold: bool) -> ImageFont.FreeTypeFont:
     """Load Helvetica Neue from the ttc, picking the face by name."""
     for index in range(16):
         try:
@@ -67,7 +67,7 @@ def load_font(size, want_bold):
     raise RuntimeError("Helvetica Neue face not found")
 
 
-def draw_texture(img):
+def draw_texture(img: Image.Image) -> None:
     """Commit squares across the card, fading toward the text band."""
     overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
@@ -89,7 +89,7 @@ def draw_texture(img):
     img.alpha_composite(overlay)
 
 
-def draw_text(img):
+def draw_text(img: Image.Image) -> None:
     draw = ImageDraw.Draw(img)
     name_font = load_font(104, want_bold=True)
     domain_font = load_font(42, want_bold=False)
