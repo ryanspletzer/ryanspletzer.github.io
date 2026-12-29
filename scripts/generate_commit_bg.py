@@ -1,7 +1,8 @@
 """Generate GitHub-style contribution graph tiling backgrounds."""
 
-from PIL import Image, ImageDraw
 import random
+
+from PIL import Image, ImageDraw
 
 # Reproducible randomness
 random.seed(42)
@@ -69,7 +70,7 @@ def create_alpha_image(grid: list[list[int]], alpha_map: dict[int, int]) -> Imag
             level = grid[row][col]
             x = col * PITCH
             y = row * PITCH
-            fill = GREEN + (alpha_map[level],)
+            fill = (*GREEN, alpha_map[level])
             draw.rounded_rectangle(
                 [x, y, x + CELL_SIZE, y + CELL_SIZE],
                 radius=RADIUS,

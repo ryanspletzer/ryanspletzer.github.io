@@ -28,3 +28,6 @@ ignore = [
     "S105", # tests use hardcoded demo credentials, not real secrets
     "S106", # same as above, for keyword-argument-passed credentials
 ]
+"scripts/generate_*.py" = [
+    "S311", # random draws a decorative pattern here, nothing security-related
+]
