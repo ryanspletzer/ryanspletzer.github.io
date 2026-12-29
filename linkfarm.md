@@ -193,7 +193,7 @@ read them:
   with slightly run-of-the-mill content on Monitoring and Alerting, and then you get to Chapter 4 and it picks up. This
   book is not just filled with knowledge on monitoring and alerting at scale, it is also filled with *wisdom*. Real
   world experience with these scenarios can be hard to come by. Systems that start small at some point suddenly find
-  themselves in need of scale, and montioring and alerting has to scale with it. This book demystifies how to do this
+  themselves in need of scale, and monitoring and alerting has to scale with it. This book demystifies how to do this
   with tons of rules of thumb that are born out of tried and tested patterns.
 
 * [Scrum: The Art of Doing Twice the Work in Half the Time](https://www.scruminc.com/new-scrum-the-book/) — I'm very

@@ -26,7 +26,7 @@ permissions:
   contents: read
 
 env:
-  # Pins the uv binary the lint job installs; bump it with the setup-uv action.
+  # Pins the uv binary the lint and secrets jobs install; bump it with the setup-uv action.
   UV_VERSION: "0.14.0"
 
 # Deploys (push to main, manual dispatch) share the single "pages" group:
@@ -40,7 +40,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Fast lint gate: markdown, TypeScript, frontmatter contract, workflows
+  # Fast lint gate: markdown, TypeScript, frontmatter contract, workflows, spelling
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -95,17 +95,36 @@ jobs:
           tar xzf actionlint.tar.gz actionlint
           ./actionlint -color
 
+      # actionlint checks the workflows are valid; zizmor checks they are safe.
+      # Config in .github/zizmor.yml. The token enables zizmor's online audits.
       - name: Audit workflow security (zizmor)
         env:
-          ZIZMOR_VERSION: 1.26.1
-          ZIZMOR_SHA256: 8556289a64e7aaf2400cd516f61a471aa91c5902cc56ad96a82fd12f90c2ef73
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          curl -fsSLo zizmor.tar.gz \
-            "https://github.com/zizmorcore/zizmor/releases/download/v${ZIZMOR_VERSION}/zizmor-x86_64-unknown-linux-gnu.tar.gz"
-          echo "${ZIZMOR_SHA256}  zizmor.tar.gz" | sha256sum -c
-          tar xzf zizmor.tar.gz zizmor
-          ./zizmor .github/workflows/
+        run: uvx --exclude-newer "3 days" zizmor@1.33.1 .github/
+
+      # Config in .typos.toml.
+      - name: Check spelling (typos)
+        run: uvx --exclude-newer "3 days" typos@1.53.0
+
+  # Every commit, not the working tree, so it needs the full history
+  secrets:
+    name: Scan history for secrets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # betterleaks reads every commit, not just the head.
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: false
+
+      - name: Run betterleaks
+        run: uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks git . --redact --no-banner --ignore-file .betterleaksignore
 
   # Build the site and verify internal links, images, and scripts resolve
   html-proofer:
@@ -260,13 +279,14 @@ jobs:
 
   # Build job
   build:
-    needs: [lint, html-proofer, changes, visual-tests]
-    # Run if: (push/dispatch) AND lint and html-proofer passed AND
+    needs: [lint, secrets, html-proofer, changes, visual-tests]
+    # Run if: (push/dispatch) AND lint, secrets, and html-proofer passed AND
     # (visual-tests passed OR was skipped because no visual changes)
     if: |
       always() &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
       needs.lint.result == 'success' &&
+      needs.secrets.result == 'success' &&
       needs.html-proofer.result == 'success' &&
       (needs.visual-tests.result == 'success' || needs.visual-tests.result == 'skipped')
     runs-on: ubuntu-latest
