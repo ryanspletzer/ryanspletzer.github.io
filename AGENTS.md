@@ -80,7 +80,7 @@ uvx --exclude-newer "3 days" zizmor@1.33.1 .github/
 uvx --exclude-newer "3 days" typos@1.53.0
 
 # Scan the git history for secrets
-uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks git . --redact --no-banner
+uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks git . --redact --no-banner --ignore-file .betterleaksignore
 
 # Verify internal links, images, and scripts on the built site
 bundle exec htmlproofer _site --disable-external --no-enforce-https \
@@ -255,12 +255,12 @@ manual dispatch:
 4. **visual-tests** - Runs Playwright screenshot comparison if visual files
    changed (PR gate and pre-deploy check)
 5. **build** - Generates tags, builds Jekyll with `JEKYLL_ENV=production`,
-   uploads artifact (push/dispatch only; requires lint and html-proofer to
-   pass, and visual-tests to pass or skip)
+   uploads artifact (push/dispatch only; requires lint, secrets, and
+   html-proofer to pass, and visual-tests to pass or skip)
 6. **deploy** - Deploys to GitHub Pages
 
 A **secrets** job runs betterleaks over the whole git history (always runs).
-The build does not depend on it.
+Values confirmed not to be secrets are listed by fingerprint in `.betterleaksignore`.
 
 A separate **update-visual-baselines.yml** workflow (manual dispatch only)
 regenerates Linux baseline screenshots and commits them to the dispatched branch

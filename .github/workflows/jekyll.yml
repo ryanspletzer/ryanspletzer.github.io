@@ -124,7 +124,7 @@ jobs:
           enable-cache: false
 
       - name: Run betterleaks
-        run: uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks git . --redact --no-banner
+        run: uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks git . --redact --no-banner --ignore-file .betterleaksignore
 
   # Build the site and verify internal links, images, and scripts resolve
   html-proofer:
@@ -279,13 +279,14 @@ jobs:
 
   # Build job
   build:
-    needs: [lint, html-proofer, changes, visual-tests]
-    # Run if: (push/dispatch) AND lint and html-proofer passed AND
+    needs: [lint, secrets, html-proofer, changes, visual-tests]
+    # Run if: (push/dispatch) AND lint, secrets, and html-proofer passed AND
     # (visual-tests passed OR was skipped because no visual changes)
     if: |
       always() &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
       needs.lint.result == 'success' &&
+      needs.secrets.result == 'success' &&
       needs.html-proofer.result == 'success' &&
       (needs.visual-tests.result == 'success' || needs.visual-tests.result == 'skipped')
     runs-on: ubuntu-latest
