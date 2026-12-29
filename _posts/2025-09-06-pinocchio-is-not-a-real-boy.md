@@ -352,7 +352,7 @@ and **own what you vibe**.
 
 [^1]: But I'm working on it.
 
-[^2]: Sidebar, for the continous learners out there, [Scalable and Modular Architecture for CSS](https://smacss.com/) will change your life. It certainly might not be the most modern tome on CSS best practices, but it certainly changed my entire perspective on what maintainable CSS could look like when I read it a number of years ago.
+[^2]: Sidebar, for the continuous learners out there, [Scalable and Modular Architecture for CSS](https://smacss.com/) will change your life. It certainly might not be the most modern tome on CSS best practices, but it certainly changed my entire perspective on what maintainable CSS could look like when I read it a number of years ago.
 
 [^3]: Really, a large part of contribution to that frontend fix was in large part my deep, years-long expertise in OpenID Connect/OAuth 2.0/JWT tokens, etc., but I digress.
 

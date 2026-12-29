@@ -38,7 +38,7 @@ pwsh ./.tag_generator.ps1
 
 ### Linting and Verification
 
-All of these run in CI (the `lint` and `html-proofer` jobs) on every PR and
+All of these run in CI (the `lint`, `secrets`, and `html-proofer` jobs) on every PR and
 push; run them locally before pushing:
 
 ```bash
@@ -72,6 +72,15 @@ uvx --exclude-newer "3 days" ruff@0.17.6 format --check .
 
 # Lint GitHub Actions workflows (brew install actionlint)
 actionlint .github/workflows/*.yml
+
+# Audit workflow security (config in .github/zizmor.yml)
+uvx --exclude-newer "3 days" zizmor@1.33.1 .github/
+
+# Check spelling (config in .typos.toml)
+uvx --exclude-newer "3 days" typos@1.53.0
+
+# Scan the git history for secrets
+uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks git . --redact --no-banner
 
 # Verify internal links, images, and scripts on the built site
 bundle exec htmlproofer _site --disable-external --no-enforce-https \
@@ -235,7 +244,8 @@ and `listing` for pages that aggregate or index other content.
 manual dispatch:
 
 1. **lint** - Runs markdownlint-cli2, `tsc --noEmit`, the frontmatter
-   contract check, ruff on the Python scripts, and actionlint (always runs)
+   contract check, ruff on the Python scripts, actionlint, zizmor, and typos
+   (always runs)
 2. **html-proofer** - Builds the site and verifies internal links, images,
    and scripts resolve (always runs)
 3. **changes** - Detects if visual-related files changed (layouts, includes,
@@ -248,6 +258,9 @@ manual dispatch:
    uploads artifact (push/dispatch only; requires lint and html-proofer to
    pass, and visual-tests to pass or skip)
 6. **deploy** - Deploys to GitHub Pages
+
+A **secrets** job runs betterleaks over the whole git history (always runs).
+The build does not depend on it.
 
 A separate **update-visual-baselines.yml** workflow (manual dispatch only)
 regenerates Linux baseline screenshots and commits them to the dispatched branch
