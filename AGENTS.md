@@ -48,6 +48,9 @@ bunx markdownlint-cli2
 # Typecheck the Playwright specs and scripts
 bun run typecheck
 
+# Unit tests for the scripts that have them (scripts/*.test.ts)
+bun run test:scripts
+
 # Frontmatter contract: required fields, date matches filename,
 # lowercase kebab-case tags, header images exist
 bun run check:frontmatter
@@ -156,7 +159,8 @@ _site/               Build output (git-ignored)
 _visual/             Fixture page for visual tests (test build only)
 e2e/                 Playwright visual regression tests
   __snapshots__/     Platform-specific baseline screenshots
-.github/workflows/   CI/CD (jekyll.yml, update-visual-baselines.yml)
+.github/workflows/   CI/CD (jekyll.yml, update-visual-baselines.yml,
+                     dependency-submission.yml)
 ```
 
 ### Content Pages
@@ -243,7 +247,7 @@ and `listing` for pages that aggregate or index other content.
 `.github/workflows/jekyll.yml` runs on push to `main`, PRs to `main`, and
 manual dispatch:
 
-1. **lint** - Runs markdownlint-cli2, `tsc --noEmit`, the frontmatter
+1. **lint** - Runs markdownlint-cli2, `tsc --noEmit`, the script tests, the frontmatter
    contract check, ruff on the Python scripts, actionlint, zizmor, and typos
    (always runs)
 2. **html-proofer** - Builds the site and verifies internal links, images,
@@ -260,6 +264,12 @@ manual dispatch:
 6. **deploy** - Deploys to GitHub Pages
 
 A **secrets** job runs betterleaks over the whole git history (always runs).
+
+`.github/workflows/dependency-submission.yml` runs on pushes to `main` that change `bun.lock`.
+It submits the packages the lockfile resolves to GitHub's dependency graph
+(`scripts/submit-dependencies.ts`), so Dependabot alerts cover transitive packages;
+GitHub itself reads `package.json` but not `bun.lock`.
+The script prints a dry run unless given `--apply`.
 Values confirmed not to be secrets are listed by fingerprint in `.betterleaksignore`.
 
 A separate **update-visual-baselines.yml** workflow (manual dispatch only)
