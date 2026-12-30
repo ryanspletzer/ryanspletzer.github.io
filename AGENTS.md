@@ -327,6 +327,11 @@ but Playwright executes on the runner's preinstalled Node (its supported runtime
 — do not use `bun --bun run`, which forces Playwright onto bun's runtime and
 fails to build the spec (Playwright is not officially supported under bun).
 
+`package.json` overrides `katex` to `^0.18.2`.
+markdownlint-cli2 pulls it in through `micromark-extension-math`, which asks for `^0.16.0`,
+and every 0.16 release has a prototype pollution advisory (fixed in 0.18.2).
+Remove the override once `micromark-extension-math` accepts a fixed KaTeX.
+
 ## Important Notes
 
 - Ignore cSpell spell-checker diagnostics from the IDE;
