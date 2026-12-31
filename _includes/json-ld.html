@@ -45,8 +45,8 @@ links come from `links` in _config.yml, the list the sidebar shows.
   "isPartOf": {
     "@id": {{ website_id | jsonify }}
   }{% if page.description %},
-  "description": {{ page.description | normalize_whitespace | strip | jsonify }}{% endif %}{% if page.header %},
-  "image": "{{ site.url }}{{ page.header }}"{% endif %},
+  "description": {{ page.description | normalize_whitespace | strip | jsonify }}{% endif %},
+  "image": "{{ site.url }}{{ page.header | default: "/assets/images/og-default.png" }}",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "{{ site.url }}{{ page.url }}"
