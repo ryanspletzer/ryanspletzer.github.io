@@ -1,9 +1,24 @@
+{%- comment -%}
+The site and its author each get one @id, so every block that mentions
+them names the same entity instead of a new anonymous one. The profile
+links come from `links` in _config.yml, the list the sidebar shows.
+{%- endcomment -%}
+{%- assign website_id = site.url | append: "/#website" -%}
+{%- assign person_id = site.url | append: "/#person" -%}
+{%- assign same_as = site.links | map: "url" %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": {{ website_id | jsonify }},
   "name": {{ site.name | jsonify }},
-  "url": "{{ site.url }}"
+  "url": "{{ site.url }}",
+  "publisher": {
+    "@type": "Person",
+    "@id": {{ person_id | jsonify }},
+    "name": {{ site.author | jsonify }},
+    "url": "{{ site.url }}/about/"
+  }
 }
 </script>
 
@@ -17,12 +32,18 @@
   "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
   "author": {
     "@type": "Person",
+    "@id": {{ person_id | jsonify }},
     "name": {{ site.author | jsonify }},
-    "url": "{{ site.url }}/about/"
+    "url": "{{ site.url }}/about/",
+    "sameAs": {{ same_as | jsonify }}
   },
   "publisher": {
     "@type": "Person",
+    "@id": {{ person_id | jsonify }},
     "name": {{ site.author | jsonify }}
+  },
+  "isPartOf": {
+    "@id": {{ website_id | jsonify }}
   }{% if page.description %},
   "description": {{ page.description | normalize_whitespace | strip | jsonify }}{% endif %}{% if page.header %},
   "image": "{{ site.url }}{{ page.header }}"{% endif %},
@@ -60,6 +81,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": {{ person_id | jsonify }},
   "name": {{ site.author | jsonify }},
   "url": "{{ site.url }}/about/",
   "jobTitle": "Distinguished Engineer",
@@ -67,12 +89,7 @@
     "@type": "Organization",
     "name": "Autodesk"
   },
-  "sameAs": [
-    "https://www.linkedin.com/in/ryanspletzer/",
-    "https://github.com/ryanspletzer",
-    "https://bsky.app/profile/ryan.spletzer.com",
-    "https://spletzer.com/@ryan"
-  ]
+  "sameAs": {{ same_as | jsonify }}
 }
 </script>
 {% endif %}
