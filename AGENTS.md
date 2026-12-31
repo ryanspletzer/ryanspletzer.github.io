@@ -70,8 +70,8 @@ bun run check:jsonld
 
 # Lint and format-check the Python in scripts/ (config in ruff.toml;
 # every function signature carries type hints)
-uvx --exclude-newer "3 days" ruff@0.17.6 check .
-uvx --exclude-newer "3 days" ruff@0.17.6 format --check .
+uvx --exclude-newer "3 days" ruff@0.17.8 check .
+uvx --exclude-newer "3 days" ruff@0.17.8 format --check .
 
 # Lint GitHub Actions workflows (brew install actionlint)
 actionlint .github/workflows/*.yml

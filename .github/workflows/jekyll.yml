@@ -84,8 +84,8 @@ jobs:
       # change findings or formatting unasked.
       - name: Lint Python
         run: |
-          uvx --exclude-newer "3 days" ruff@0.17.6 check .
-          uvx --exclude-newer "3 days" ruff@0.17.6 format --check .
+          uvx --exclude-newer "3 days" ruff@0.17.8 check .
+          uvx --exclude-newer "3 days" ruff@0.17.8 format --check .
 
       - name: Lint GitHub Actions workflows
         env:
